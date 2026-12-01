@@ -851,32 +851,86 @@
           <!-- DEVLOG -->
           <section id="devlog">
             <h2 class="hero-line">// CyberShadow dev log</h2>
-            <p class="hero-sub">devlog.md · weekly entries drawn from the project's engineering log · last updated Nov 6, 2026</p>
+            <p class="hero-sub">devlog.md · weekly entries drawn from the project's engineering log · last updated Dec 1, 2026</p>
 
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Where it stands</span>
-                <span class="project-meta">Nov 6, 2026</span>
+                <span class="project-meta">Nov 30, 2026</span>
               </div>
-              <p>Current state as of the latest engineering-log entry (Nov 5, 2026). CyberShadow is a local-first enterprise AI knowledge platform, still in development. All quality numbers below are single runs on synthetic benchmark corpora, not production measurements. See the <a class="project-link" href="#projects/cybershadow">project card</a> for the full description.</p>
+              <p>Current state as of the latest committed work (Nov 30, 2026). CyberShadow is an installable Windows desktop app with two workspace types: a local Personal workspace and a Company workspace that connects to a shared HTTPS server. It is still in development. All quality numbers below are single runs on synthetic benchmark corpora, not production measurements. See the <a class="project-link" href="#projects/cybershadow">project card</a> for the full description.</p>
               <ul>
-                <li>Authorization runs before retrieval and context construction, so the model never decides who can see what</li>
-                <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding, and security</li>
-                <li>Built for local/on-prem models via Ollama, with a visible privacy mode and no silent cloud fallback</li>
-                <li>MCP server exposing the same permission layer to compatible AI clients, with scoped, revocable, read-only tokens</li>
-                <li>Tool-calling assistant: file writes are only proposed, then created after the person reviews the full content and approves a signed token; optional web reading is off by default and limited to an allow-list</li>
-                <li>Latest fresh benchmark (67 questions, poisoned documents included): 63/67 correct (94.0%), 41/44 on the held-out split, 0 unauthorized answers, 0 injection leaks on the product path</li>
-                <li>Known limits: a hardened prototype, not an enterprise-ready security boundary. The small local model still gives some wrong answers and false refusals, and the single-machine design (SQLite, exact vector scan) is planned to move to pgvector before the corpus grows past roughly 5,000-10,000 chunks</li>
+                <li>Personal keeps its database on one computer; Company shares accounts, encrypted files and chat through a central server. Employees join by invitation, choose their own password, and can switch the installed app between Company and Personal data</li>
+                <li>Authorization runs before retrieval and context construction, so the model never decides who can see what. Document lists are paginated in SQL, and one ACL decision serves retrieval, chat, MCP and HTTP</li>
+                <li>Hybrid semantic + lexical retrieval with evidence-linked citations, plus a security workspace for scoped Q&amp;A, scanner/CVE import, scan summaries, finding triage and reviewer feedback</li>
+                <li>Administrator-only firewall workspace: bounded log import, deterministic burst, port-scan and unusual-outbound rules, alert acknowledgement and dry-run history</li>
+                <li>Built for local/on-prem models via Ollama, with a visible privacy mode and no silent cloud fallback. Optional bring-your-own-key is refused in LOCAL mode. MCP exposes the same permission layer through scoped, revocable, read-only tokens</li>
+                <li>Latest company benchmark (67 questions, poisoned documents included): 63/67 correct (94.0%), 41/44 on the held-out split, 0 unauthorized answers, 0 injection leaks on the product path. security_v1 benchmark with qwen2.5:7b: 42/42 scoreable calibration questions (100%), 45/48 overall, zero restricted, forbidden-term or injection leaks; the deterministic fixture reached 45/45 after exact-identifier ranking</li>
+                <li>Known limits: a hardened prototype, not an enterprise-ready security boundary. The small local model still gives some wrong answers and false refusals. The Company server runs one API process with SQLite/WAL for a small team, not high availability, and the exact vector scan is rejected for the 200,000-chunk target, with pgvector planned before roughly 5,000-10,000 chunks. OIDC/LDAP and external SSO remain follow-ons</li>
               </ul>
               <div class="tag-row">
-                <span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">MCP</span><span class="tag">Access Control</span>
+                <span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">Windows desktop</span><span class="tag">MCP</span><span class="tag">Security workspace</span>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="project-head">
+                <span class="project-title">Week 10 · Personal and Company workspaces, shared desktop server</span>
+                <span class="project-meta">Nov 23 – 29, 2026</span>
+              </div>
+              <ul>
+                <li>Added an installation-level workspace type (ADR-030): PERSONAL or COMPANY, independent of deployment mode and individual user roles. Personal requires LOCAL mode and refuses web tools; the Company profile sets the shared-server mode explicitly. Older configurations infer the type from their deployment mode so upgrades keep working.</li>
+                <li>Built the shared Company server (ADR-032): one Linux host runs Caddy for HTTPS and publishes only ports 80 and 443, while the API and Ollama stay on the private Compose network. The server owns the encrypted SQLite/WAL database and serves the React assets on the same origin as the API.</li>
+                <li>The Windows app loads only a validated HTTPS server origin (loopback HTTP for local testing), checks that the server reports COMPANY before saving it, and runs the remote shell with Node integration disabled, context isolation, a sandbox and cross-origin navigation denied. A menu action returns the installation to its local Personal data.</li>
+                <li>Company onboarding is invitation-only: an administrator sets the username and groups, then shares a one-time code that expires after seven days and can be revoked. The employee chooses their own password, and public self-sign-up stays off. Authentication routes moved to a layer-7 auth_api.py (ADR-031), leaving main.py for startup, middleware, static serving and router composition.</li>
+                <li>Hardened URL provenance in the assistant: only a URL the person typed or a search returned may be opened, so a fetched page cannot steer the agent to a new address. Responsive work restored the drawer and bottom navigation at phone widths, gave the chat composer its flexible column back, and replaced left-edge accents with full active rings and focus outlines.</li>
+                <li>Documented the architecture and source map, threat model, desktop build, Company server setup and deployment, and recorded ADR-030 through ADR-032. The Nov 30 scheduled checkpoint committed the accumulated Company-workspace work.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Windows desktop</span><span class="tag">Company server</span><span class="tag">Electron</span><span class="tag">HTTPS</span>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="project-head">
+                <span class="project-title">Week 9 · Triage, audit hardening, checkpoint automation</span>
+                <span class="project-meta">Nov 16 – 22, 2026</span>
+              </div>
+              <ul>
+                <li>Added scan summaries as the eighth read-only security tool: a newest-first scan picker, readable counts, risk, top findings and deterministic next steps. Two live 3B drafts contradicted the summary card (one claimed no false positives beside a false-positive finding, another linked the wrong CVE), so scan-summary answers are now composed by the server with no model call. Backend suite: 1,176 passed, 4 skipped.</li>
+                <li>Connected the finding triage state machine to HTTP and the workup UI: constrained status transitions, owner reassignment, encrypted comments, employee read-only state, and conflict handling that reloads instead of retrying blindly. Backend suite: 1,180 passed, 4 skipped.</li>
+                <li>Added one audited CSV export for the readable risk queue. It shares the queue's authorization predicate, filters and risk order, caps at 5,000 rows, uses 16 stable columns, and prefixes spreadsheet formula characters before quoting. Backend suite: 1,184 passed, 4 skipped.</li>
+                <li>Seeded all 40 security findings with production risk-v1 scores, which let the three deferred risk questions answer, and added a versioned analyst-label format scored with NDCG@10 and precision@5. The deterministic calibration fixture reached 44/45; the synthetic corpus is never self-scored.</li>
+                <li>Automated three-day checkpoint commits with a Windows scheduled task and a runner that refuses the wrong branch or an in-progress merge/rebase/cherry-pick state, enforces the interval itself, and retries a failed push without creating a second commit. A pre-commit hook refuses manual commits inside the window. Review fixes restored the project-specific .gitignore exclusions, closed a stale firewall-alert overwrite, made dependency-audit parsing fail closed, and made retention pruning write its own audit row.</li>
+                <li>Added answer feedback and encrypted answer traces: ratings, reasons and comments, an administrator review queue, default 30-day trace and 90-day reviewed-feedback retention, and a purge command that records counts and cutoffs only. Exact CVE, advisory and finding identifiers now rank ahead of generic matches inside security retrieval, taking the deterministic fixture to 45/45 answerable and 3/3 unanswerable with zero leaks. Backend suite: 1,234 passed, 4 skipped.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Security triage</span><span class="tag">Risk ranking</span><span class="tag">Retention</span><span class="tag">Git automation</span>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="project-head">
+                <span class="project-title">Week 8 · Security workspace, SQL authorization, firewall tab</span>
+                <span class="project-meta">Nov 9 – 15, 2026</span>
+              </div>
+              <ul>
+                <li>Closed the deferred pagination/authorization item: /api/v1/documents now pages authorized rows with limit/offset and a stable created_at desc, id desc order, and the ACL rules live in SQL instead of loading every document. Retrieval, chat, MCP and HTTP consume the same decision, and revision IDs are checked only for rows actually returned. Backend suite: 774 passed, 3 skipped.</li>
+                <li>Began the security assistant with 18 new tables and migration 018. Sensitive free text is encrypted per row, unfiled assets stay administrator-only, and the security domain reuses the existing folder ACL rather than inventing a second one.</li>
+                <li>Built bounded scanner and CVE ingestion: dry runs that roll back domain writes, per-row savepoints, idempotent re-imports, 50,000-row and upload-size caps, closure only on a complete snapshot, value-free errors, and content-free audit events. Advisory, playbook and runbook documents gained a security scope that is filtered before scoring.</li>
+                <li>Added the security answer path: a deterministic planner capped at three calls, seven read-only tools shared by HTTP and MCP, server-built typed citations, and fact validation that withholds a draft containing unsupported IDs, dates, versions or addresses. The Security tab exposes Ask, readable-status and administrator-only import screens; the UI never makes an authorization decision.</li>
+                <li>Ran security_v1 (48 calibration questions over 20 assets, 30 CVEs, 40 findings and 17 advisory, playbook and runbook documents). The first real qwen2.5:7b run refused 29 answerable questions despite present evidence; a general prompt clarification, with no relaxed citation or authorization check, brought it to 42/42 scoreable (100%), 42/45 conservative, 45/48 overall, 1.0 tool and citation scores, and zero restricted, forbidden-term or injection leaks. Local CPU latency was 32.8 s p50 / 70.0 s p95, not a production claim; the held-out split stayed frozen.</li>
+                <li>Ported the administrator firewall tab: an eight-column parser, full-tuple deduplication, the original three deterministic rules, source-scoped detection capped at 100,000 rows, and a dry run that rolls back events and alerts while retaining the run record. The sample fixture (195 valid, 5 malformed rows) produced 80 blocked, 115 allowed and 7 alerts. Backend suite: 1,141 passed, 4 skipped.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Security assistant</span><span class="tag">SQL authorization</span><span class="tag">Prompt injection</span><span class="tag">Firewall</span>
               </div>
             </div>
 
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 7 · Model comparison, retrieval cost, document history</span>
-                <span class="project-meta">Nov 2 – 8, 2026 (in progress)</span>
+                <span class="project-meta">Nov 2 – 8, 2026</span>
               </div>
               <ul>
                 <li>Compared three local models (llama3.2:3b, qwen2.5:3b, qwen2.5:7b) on a fresh 55-question held-out set under identical settings. After correcting an answer key that required a fact the question never asked for (found by reading failures and recorded as a dated amendment, not edited silently), the rows scored 52/55, 51/55 and 54/55. None of the differences is statistically significant at that size, so the default model stays llama3.2:3b.</li>
