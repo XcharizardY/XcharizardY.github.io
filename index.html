@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Said Elhefny">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://xcharizardy.github.io/">
 <meta name="theme-color" content="#1b1d23">
 <meta property="og:type" content="website">
@@ -18,6 +20,7 @@
 <meta name="twitter:title" content="Said Elhefny — Junior Software Engineer">
 <meta name="twitter:description" content="C++ and Python systems, automation tools, and desktop applications. Incoming Software Development student, open to junior software engineering roles.">
 <meta name="twitter:image" content="https://xcharizardy.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Said Elhefny's portfolio, styled like a code editor">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +50,7 @@
     --border:        #33363f;
     --text:          #e6e4dd;
     --muted:         #a3a7ba;
-    --dim:           #888da0;
+    --dim:           #8f94a8;
     --amber:         #e3a13f;
     --teal:          #5db9a6;
     --rose:          #d9707a;
@@ -56,7 +59,7 @@
   }
 
   *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
+  html{ scroll-behavior:smooth; scrollbar-gutter:stable; }
 
   body{
     margin:0;
@@ -66,12 +69,38 @@
     -webkit-font-smoothing:antialiased;
   }
 
+  .skip-link{
+    position:fixed; top:-72px; left:16px; z-index:100;
+    padding:10px 14px;
+    border-radius:0 0 6px 6px;
+    background:var(--amber); color:#1b1d23;
+    font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600;
+    text-decoration:none;
+  }
+  .skip-link:focus{ top:0; }
+  body.palette-open{ overflow:hidden; }
+
   :focus-visible{
     outline:2px solid var(--focus);
     outline-offset:2px;
   }
+  /* `all:unset` strips the outline from custom buttons, so restore it here. */
+  .tree button:focus-visible,
+  .tabbar button:focus-visible,
+  .kbd-btn:focus-visible,
+  .terminal-head button:focus-visible{
+    outline:2px solid var(--focus);
+    outline-offset:-2px;
+    border-radius:3px;
+  }
+  .terminal-line input:focus-visible{
+    outline:2px solid var(--focus);
+    outline-offset:2px;
+  }
+  #main-content:focus{ outline:none; }
 
   code, .mono{ font-family:'IBM Plex Mono', monospace; }
+  .muted{ color:var(--muted); }
 
   /* ---------- shell ---------- */
   .window{
@@ -118,8 +147,8 @@
   }
   .sidebar-label{
     font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:.12em;
+    font-size:11px;
+    letter-spacing:.1em;
     color:var(--dim);
     text-transform:uppercase;
     padding:0 18px 10px;
@@ -132,6 +161,7 @@
     align-items:center;
     gap:9px;
     width:100%;
+    box-sizing:border-box;
     padding:7px 18px;
     font-family:'IBM Plex Mono', monospace;
     font-size:13px;
@@ -156,7 +186,7 @@
     stroke-linejoin:round;
     display:block;
   }
-  .tree .nested{ padding-left:16px; }
+  .tree .nested{ list-style:none; padding-left:16px; }
   .tree .folder-label{
     display:flex; align-items:center; gap:9px;
     padding:7px 18px 4px;
@@ -174,7 +204,7 @@
   .sidebar-status p{
     margin:0 0 4px;
     font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
+    font-size:12px;
     color:var(--dim);
   }
   .sidebar-status a{
@@ -191,13 +221,20 @@
     background:var(--panel);
     border-bottom:1px solid var(--border);
     overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:var(--border) transparent;
+    overscroll-behavior-x:contain;
   }
+  .tabbar::-webkit-scrollbar{ height:6px; }
+  .tabbar::-webkit-scrollbar-thumb{ background:var(--border); border-radius:3px; }
+  .tabbar::-webkit-scrollbar-track{ background:transparent; }
   .tabbar button{
     all:unset;
+    flex:0 0 auto;
     cursor:pointer;
-    padding:11px 20px;
+    padding:11px 14px;
     font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
+    font-size:12px;
     color:var(--muted);
     border-right:1px solid var(--border);
     white-space:nowrap;
@@ -228,8 +265,9 @@
     color:var(--dim);
     font-family:'IBM Plex Mono', monospace;
     font-size:12.5px;
-    line-height:1.9;
+    line-height:28.5px; /* matches 15px body copy at line-height 1.9 */
     user-select:none;
+    flex-shrink:0;
     min-width:44px;
     border-right:1px solid var(--border);
   }
@@ -257,6 +295,7 @@
     font-weight:600;
     margin:0 0 6px;
     color:var(--text);
+    text-wrap:balance;
   }
   .hero-sub{
     font-family:'IBM Plex Mono', monospace;
@@ -264,34 +303,27 @@
     font-size:14px;
     margin:0 0 26px;
   }
-  .caret{
-    display:inline-block;
-    width:9px; height:1.15em;
-    background:var(--amber);
-    margin-left:2px;
-    vertical-align:-2px;
-    animation:blink 1s steps(1) infinite;
-  }
-  @keyframes blink{ 50%{ opacity:0; } }
-
   p.body-text{
     color:var(--text);
     font-family:'IBM Plex Sans', sans-serif;
     font-size:15px;
     max-width:62ch;
     margin:0 0 16px;
+    text-wrap:pretty;
   }
   p.body-text .kw, p.body-text .fn, p.body-text .str{ font-family:'IBM Plex Mono', monospace; font-size:14px; }
 
   .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
   .tag{
     font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
+    font-size:12px;
+    line-height:1.4;
     padding:4px 9px;
     border:1px solid var(--border);
     border-radius:5px;
     color:var(--muted);
   }
+  .tag.accent{ color:var(--amber); border-color:var(--amber); }
 
   /* project cards */
   .project{
@@ -300,6 +332,7 @@
     padding:20px 22px;
     margin:0 0 20px;
     background:var(--panel);
+    scroll-margin-top:24px;
   }
   .project-head{
     display:flex;
@@ -330,13 +363,20 @@
     font-family:'IBM Plex Sans', sans-serif;
     margin:0 0 10px;
     max-width:70ch;
+    text-wrap:pretty;
   }
   .project ul{
     margin:0; padding-left:18px;
     color:var(--text);
     font-size:13.5px;
   }
-  .project li{ margin-bottom:4px; }
+  .project li{ margin-bottom:4px; text-wrap:pretty; }
+  .project-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
 
   /* featured projects (about) */
   .featured{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0 6px; }
@@ -349,7 +389,7 @@
   .featured a:hover{ border-color:var(--amber); }
   .featured .f-name{ display:block; font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; color:var(--amber); margin-bottom:6px; }
   .featured .f-desc{ display:block; font-size:13px; line-height:1.55; color:var(--muted); }
-  .featured .f-stack{ display:block; margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--dim); }
+  .featured .f-stack{ display:block; margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--dim); }
   .featured-label{ margin:26px 0 0; font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--dim); }
 
   /* skills json */
@@ -371,15 +411,18 @@
   .contact-row .fn{ min-width:110px; }
   .contact-row a{ color:var(--teal); text-decoration:none; }
   .contact-row a:hover{ text-decoration:underline; }
+  p.body-text.contact-note{ margin-top:22px; }
 
   .statusbar{
     display:flex;
     justify-content:space-between;
+    flex-wrap:wrap;
+    gap:4px 12px;
     padding:8px 16px;
     background:var(--amber);
     color:#1b1d23;
     font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
+    font-size:12px;
     font-weight:600;
   }
   .statusbar span{ opacity:.9; }
@@ -388,7 +431,7 @@
   .titlebar-actions{ display:flex; gap:8px; }
   .kbd-btn{
     all:unset; cursor:pointer;
-    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
     color:var(--muted); border:1px solid var(--border); border-radius:4px; padding:2px 8px;
   }
   .kbd-btn:hover{ color:var(--text); border-color:var(--muted); }
@@ -401,7 +444,6 @@
   .btn:hover{ background:rgba(227,161,63,.12); }
 
   /* ---------- project jump highlight ---------- */
-  .project{ scroll-margin-top:24px; }
   .project.flash{ animation:flash 1.4s ease; }
   @keyframes flash{
     0%{ border-color:var(--amber); box-shadow:0 0 0 1px var(--amber); }
@@ -437,10 +479,10 @@
   }
   .palette li.sel{ background:rgba(227,161,63,.12); color:var(--amber); }
   .palette li.empty{ cursor:default; color:var(--dim); }
-  .palette .hint{ color:var(--dim); font-size:11.5px; }
+  .palette .hint{ color:var(--dim); font-size:12px; }
   .palette-hint{
     margin:0; padding:8px 16px; border-top:1px solid var(--border);
-    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--dim);
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--dim);
   }
 
   /* ---------- terminal panel ---------- */
@@ -452,7 +494,7 @@
   .terminal-head{
     display:flex; justify-content:space-between; align-items:center;
     padding:6px 16px; border-bottom:1px solid var(--border);
-    font-size:10.5px; letter-spacing:.12em; color:var(--dim);
+    font-size:12px; letter-spacing:.1em; color:var(--dim);
   }
   .terminal-head button{ all:unset; cursor:pointer; font-size:16px; line-height:1; color:var(--muted); padding:0 4px; }
   .terminal-head button:hover{ color:var(--text); }
@@ -466,30 +508,41 @@
     .window{ margin:0; border-radius:0; }
     .body-grid{ grid-template-columns:1fr; }
     .sidebar{ display:none; }
+    .titlebar{ gap:10px; padding:10px 12px; }
     .titlebar-name{ display:none; }
     .titlebar-actions{ margin-left:auto; }
+    .tabbar button{ padding:11px 14px; }
     .pane{ padding:22px 18px 36px; }
+    .project{ padding:16px; }
     .gutter{ display:none; }
     .featured{ grid-template-columns:1fr; }
+    .contact-row .fn{ min-width:90px; }
+    .statusbar{ padding:8px 14px; }
+  }
+
+  @media (max-width:480px){
+    .contact-row{ gap:2px; }
+    .contact-row .fn{ min-width:100%; }
   }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important; scroll-behavior:auto !important; }
-    .caret{ animation:none; opacity:1; }
   }
 </style>
 <noscript><style>.pane section{ display:block !important; margin-bottom:32px; }</style></noscript>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <div class="window">
 
   <div class="titlebar">
-    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="dots" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
     <p class="titlebar-name">said-elhefny — portfolio — visual studio code</p>
     <div class="titlebar-actions">
-      <button class="kbd-btn" id="palette-btn" type="button" aria-label="Open command palette">Ctrl+P</button>
-      <button class="kbd-btn" id="terminal-btn" type="button" aria-label="Toggle terminal">Terminal</button>
+      <button class="kbd-btn" id="palette-btn" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="palette">Ctrl+P</button>
+      <button class="kbd-btn" id="terminal-btn" type="button" aria-label="Toggle terminal" aria-expanded="false" aria-controls="terminal">Terminal</button>
     </div>
   </div>
 
@@ -499,23 +552,23 @@
     <nav class="sidebar" aria-label="Section navigation">
       <p class="sidebar-label">Explorer</p>
       <ul class="tree">
-        <li><button class="tab-trigger active" data-tab="about" aria-current="true"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> about.md</button></li>
-        <li><button class="tab-trigger" data-tab="experience"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> experience.md</button></li>
-        <li><button class="tab-trigger" data-tab="education"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> education.md</button></li>
+        <li><button class="tab-trigger active" type="button" data-tab="about" aria-current="true"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> about.md</button></li>
+        <li><button class="tab-trigger" type="button" data-tab="experience"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> experience.md</button></li>
+        <li><button class="tab-trigger" type="button" data-tab="education"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> education.md</button></li>
         <li>
           <div class="folder-label"><span class="icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span> projects</div>
           <ul class="nested">
-            <li><button class="tab-trigger" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> hft_scanner.cpp</button></li>
-            <li><button class="tab-trigger" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> cybershadow.md</button></li>
-            <li><button class="tab-trigger" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> finance_tracker.py</button></li>
-            <li><button class="tab-trigger" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> file_organizer.py</button></li>
-            <li><button class="tab-trigger" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> backtester.py</button></li>
-            <li><button class="tab-trigger" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> dashboard.java</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> hft_scanner.cpp</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> cybershadow.md</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> finance_tracker.py</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> file_organizer.py</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> backtester.py</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> dashboard.java</button></li>
           </ul>
         </li>
-        <li><button class="tab-trigger" data-tab="skills"><span class="icon"><svg viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2"/><path d="M16 3a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2"/></svg></span> skills.json</button></li>
-        <li><button class="tab-trigger" data-tab="devlog"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> devlog.md</button></li>
-        <li><button class="tab-trigger" data-tab="contact"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span> contact.txt</button></li>
+        <li><button class="tab-trigger" type="button" data-tab="skills"><span class="icon"><svg viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2"/><path d="M16 3a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2"/></svg></span> skills.json</button></li>
+        <li><button class="tab-trigger" type="button" data-tab="devlog"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> devlog.md</button></li>
+        <li><button class="tab-trigger" type="button" data-tab="contact"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span> contact.txt</button></li>
       </ul>
 
       <div class="sidebar-status">
@@ -527,23 +580,23 @@
     <!-- EDITOR -->
     <div class="editor">
       <div class="tabbar" role="group" aria-label="Open files">
-        <button class="tab-trigger active" data-tab="about" aria-current="true">about<span class="dim-ext">.md</span></button>
-        <button class="tab-trigger" data-tab="experience">experience<span class="dim-ext">.md</span></button>
-        <button class="tab-trigger" data-tab="education">education<span class="dim-ext">.md</span></button>
-        <button class="tab-trigger" data-tab="projects">projects<span class="dim-ext">.js</span></button>
-        <button class="tab-trigger" data-tab="skills">skills<span class="dim-ext">.json</span></button>
-        <button class="tab-trigger" data-tab="devlog">devlog<span class="dim-ext">.md</span></button>
-        <button class="tab-trigger" data-tab="contact">contact<span class="dim-ext">.txt</span></button>
+        <button class="tab-trigger active" type="button" data-tab="about" aria-current="true">about<span class="dim-ext">.md</span></button>
+        <button class="tab-trigger" type="button" data-tab="experience">experience<span class="dim-ext">.md</span></button>
+        <button class="tab-trigger" type="button" data-tab="education">education<span class="dim-ext">.md</span></button>
+        <button class="tab-trigger" type="button" data-tab="projects">projects<span class="dim-ext">.js</span></button>
+        <button class="tab-trigger" type="button" data-tab="skills">skills<span class="dim-ext">.json</span></button>
+        <button class="tab-trigger" type="button" data-tab="devlog">devlog<span class="dim-ext">.md</span></button>
+        <button class="tab-trigger" type="button" data-tab="contact">contact<span class="dim-ext">.txt</span></button>
       </div>
 
       <div class="pane-wrap">
         <div class="gutter" id="gutter" aria-hidden="true"></div>
 
-        <main class="pane">
+        <main class="pane" id="main-content" tabindex="-1">
 
           <!-- ABOUT -->
           <section id="about" class="active">
-            <h1 class="hero-line">// Hi, I'm Said Elhefny<span class="caret"></span></h1>
+            <h1 class="hero-line">// Hi, I'm Said Elhefny</h1>
             <p class="hero-sub">Junior Software Engineer · Systems &amp; Open Source · Riyadh, Saudi Arabia</p>
 
             <p class="body-text">
@@ -610,7 +663,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Freelance Software Developer</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Aug 2026 — Present</span>
+                <span class="project-meta">Aug 2026 — Present</span>
               </div>
               <p>Upwork · Remote · Riyadh, Saudi Arabia</p>
               <p>Design and build custom desktop productivity tools and data utilities for clients, owning each project end-to-end — from scoping requirements through development, testing, and delivery. Work spans Python and Java, typically backed by a local SQLite database with a clean, maintainable UI layer on top.</p>
@@ -633,7 +686,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">University of Silicon Valley</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Starts 2027</span>
+                <span class="project-meta">Starts 2027</span>
               </div>
               <p>BS in Software Development · Incoming student.</p>
             </div>
@@ -641,7 +694,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Harvard CS50x</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">2026</span>
+                <span class="project-meta">2026</span>
               </div>
               <p>Harvard's introduction to computer science and programming — completed alongside my own projects. <a class="project-link" href="https://drive.google.com/file/d/17t5QeTutW0yo6tGBadE-8RYHjPtImXgc/view?usp=sharing" target="_blank" rel="noopener">view certificate →</a></p>
               <div class="tag-row">
@@ -652,7 +705,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">American Islamic School</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Aug 2022 — Jul 2026</span>
+                <span class="project-meta">Aug 2022 — Jul 2026</span>
               </div>
               <p>High School Diploma · Canada</p>
               <p>Completed a college-preparatory curriculum with a strong focus on mathematics and computer science, graduating on July 12, 2026. <a class="project-link" href="https://drive.google.com/file/d/1_BmXwIBSwf3oqmHre8NeXmWnwB-Ksrs9/view?usp=drive_link" target="_blank" rel="noopener">view diploma →</a></p>
@@ -690,7 +743,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title"><span class="fn">02</span> CyberShadow</span>
-                <span class="tag" style="color:var(--amber);border-color:var(--amber);">in development</span>
+                <span class="tag accent">in development</span>
               </div>
               <p>A local-first enterprise AI knowledge platform. Employees ask questions over company documents and get grounded answers with citations, while access control is enforced before retrieval and before anything reaches the model.</p>
               <ul>
@@ -803,7 +856,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Where it stands</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Nov 6, 2026</span>
+                <span class="project-meta">Nov 6, 2026</span>
               </div>
               <p>Current state as of the latest engineering-log entry (Nov 5, 2026). CyberShadow is a local-first enterprise AI knowledge platform, still in development. All quality numbers below are single runs on synthetic benchmark corpora, not production measurements. See the <a class="project-link" href="#projects/cybershadow">project card</a> for the full description.</p>
               <ul>
@@ -823,7 +876,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 7 · Model comparison, retrieval cost, document history</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Nov 2 – 8, 2026 (in progress)</span>
+                <span class="project-meta">Nov 2 – 8, 2026 (in progress)</span>
               </div>
               <ul>
                 <li>Compared three local models (llama3.2:3b, qwen2.5:3b, qwen2.5:7b) on a fresh 55-question held-out set under identical settings. After correcting an answer key that required a fact the question never asked for (found by reading failures and recorded as a dated amendment, not edited silently), the rows scored 52/55, 51/55 and 54/55. None of the differences is statistically significant at that size, so the default model stays llama3.2:3b.</li>
@@ -842,7 +895,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 6 · Company deployment: encryption, chat, admin controls</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Oct 26 – Nov 1, 2026</span>
+                <span class="project-meta">Oct 26 – Nov 1, 2026</span>
               </div>
               <ul>
                 <li>Company-network deployment profile: Caddy serving HTTPS with an internal CA, the API reachable only on a private network over verified TLS (no published host port), SQLCipher database encryption plus content encryption, and encrypted backup and restore.</li>
@@ -861,7 +914,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 5 · Assistant agent, security review, web reading</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Oct 19 – 25, 2026</span>
+                <span class="project-meta">Oct 19 – 25, 2026</span>
               </div>
               <ul>
                 <li>Signed off the tool-calling assistant against acceptance tests: 34 passed as written with no test edited. It can search the signed-in user's permitted documents and calculate exactly; file creation is only proposed, using an HMAC token bound to the user, the tool and the exact arguments, and the file is written only after the person reviews and approves it. The kill switch was confirmed live (403 when disabled, forged approval rejected with 422).</li>
@@ -879,7 +932,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 4 · Trust UX, bring-your-own-key, two real bugs</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Oct 12 – 18, 2026</span>
+                <span class="project-meta">Oct 12 – 18, 2026</span>
               </div>
               <ul>
                 <li>The first company_v4 run on the real model scored 0.765, and the model alone repeated a planted canary in 3 of 7 attack questions, an attack class the previous set could not show. Sanitizer v2 took leaks from 3 of 7 to 0 at the cost of one question. The same review found an answer key that matched "50" inside "50,000".</li>
@@ -896,7 +949,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 3 · Measurement integrity and document lifecycle</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Oct 5 – 11, 2026</span>
+                <span class="project-meta">Oct 5 – 11, 2026</span>
               </div>
               <ul>
                 <li>A company_v3 run on the real model showed that evidence and citation metrics were scored over all top-K chunks while the model saw only one. Adding model-visible metrics dropped a reported 1.0 to 0.74. A planted instruction in an authorized document made the model repeat a canary (injection leak rate 0.33); authorization tests at the real prompt boundary all held.</li>
@@ -913,7 +966,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 2 · Verified runtime, repo reorganization, company_v2</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Sep 28 – Oct 4, 2026</span>
+                <span class="project-meta">Sep 28 – Oct 4, 2026</span>
               </div>
               <ul>
                 <li>Installed the declared development dependencies and ran the full backend suite (25 passed, 2 intentionally skipped). The real runtime harness then passed local embedding, grounded generation, streamed answers, MCP search and employee/admin access checks. The first real-model company_v1 benchmark scored Recall@1/3/5 and MRR of 1.0, with no false no-context answers and zero unauthorized retrieval or answers.</li>
@@ -929,7 +982,7 @@
             <div class="project">
               <div class="project-head">
                 <span class="project-title">Week 1 · Offline-first prototype and first real-model debugging</span>
-                <span class="mono" style="font-size:12px;color:var(--muted);">Sep 21 – 27, 2026</span>
+                <span class="project-meta">Sep 21 – 27, 2026</span>
               </div>
               <ul>
                 <li>Started from an empty workspace and built an offline-first FastAPI and React prototype. The baseline used deterministic local hashing vectors so it runs with no network egress, documented as not production retrieval quality. A remote web-font import was removed to keep the local-mode network boundary, and no credentials are hardcoded: bootstrap accounts come from untracked environment configuration.</li>
@@ -954,10 +1007,10 @@
             <div class="contact-row"><span class="fn">linkedin</span><a href="https://www.linkedin.com/in/saidelhefny" target="_blank" rel="noopener">linkedin.com/in/saidelhefny</a></div>
             <div class="contact-row"><span class="fn">upwork</span><a href="https://www.upwork.com/freelancers/~01c6599680ea201946" target="_blank" rel="noopener">hire me on Upwork →</a></div>
             <div class="contact-row"><span class="fn">resume</span><a href="Said_Elhefny_Resume.pdf" download>download PDF ↓</a></div>
-            <div class="contact-row"><span class="fn">location</span><span class="plain" style="color:var(--muted)">Riyadh, Saudi Arabia</span></div>
-            <div class="contact-row"><span class="fn">status</span><span class="plain" style="color:var(--muted)">open to junior software engineering roles</span></div>
+            <div class="contact-row"><span class="fn">location</span><span class="muted">Riyadh, Saudi Arabia</span></div>
+            <div class="contact-row"><span class="fn">status</span><span class="muted">open to junior software engineering roles</span></div>
 
-            <p class="body-text" style="margin-top:22px;">
+            <p class="body-text contact-note">
               <span class="kw">if</span> (you.<span class="fn">areHiring</span>()) { <span class="fn">reachOut</span>(<span class="str">"said.m.n.w.o@gmail.com"</span>); }
             </p>
           </section>
@@ -967,11 +1020,11 @@
     </div>
   </div>
 
-  <div class="terminal" id="terminal" hidden>
+  <section class="terminal" id="terminal" aria-label="Terminal" hidden>
     <div class="terminal-head"><span>TERMINAL</span><button id="terminal-close" type="button" aria-label="Close terminal">×</button></div>
     <div class="terminal-out" id="term-out" role="log" aria-live="polite"></div>
     <label class="terminal-line"><span class="prompt">said@portfolio:~$</span><input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
-  </div>
+  </section>
 
   <div class="statusbar">
     <span id="status-left">HTML · CSS · JS — built by hand, no frameworks</span>
@@ -981,8 +1034,8 @@
 
 <div class="overlay" id="palette" hidden>
   <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
-    <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search files, projects and actions" placeholder="Go to file, project or action…" autocomplete="off" spellcheck="false">
-    <ul id="palette-list" role="listbox"></ul>
+    <input id="palette-input" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="palette-list" aria-label="Search files, projects and actions" placeholder="Go to file, project or action…" autocomplete="off" spellcheck="false">
+    <ul id="palette-list" role="listbox" aria-label="Matching files, projects and actions"></ul>
     <p class="palette-hint">↑↓ navigate · Enter open · Esc close</p>
   </div>
 </div>
@@ -993,7 +1046,7 @@
   const gutter = document.getElementById('gutter');
   const statusRight = document.getElementById('status-right');
 
-  const LINE_HEIGHT = 12.5 * 1.9; // matches .gutter font-size × line-height
+  const LINE_HEIGHT = 28.5; // matches the gutter's rendered line height
   const BASE_TITLE = document.title;
   let current = 'about';
   const extMap = { about: 'md', experience: 'md', education: 'md', projects: 'js', skills: 'json', devlog: 'md', contact: 'txt' };
@@ -1030,8 +1083,11 @@
     document.title = id === 'about' ? BASE_TITLE : `${id}.${extMap[id] || 'txt'} — Said Elhefny`;
     const el = card !== null ? cards()[card] : null;
     if (el){
-      el.scrollIntoView({ block:'start' });
+      const top = el.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: Math.max(0, top), left:0, behavior:'instant' });
       el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    } else {
+      window.scrollTo({ top:0, left:0, behavior:'instant' });
     }
     if (updateHash) history.replaceState(null, '', '#' + id + (el ? '/' + SLUGS[card] : ''));
   }
@@ -1048,9 +1104,15 @@
   }
   window.addEventListener('hashchange', route);
 
+  let gutterFrame = 0;
+  function refreshGutter(){
+    cancelAnimationFrame(gutterFrame);
+    gutterFrame = requestAnimationFrame(() => buildGutter(current));
+  }
+
   buildGutter('about');
-  window.addEventListener('resize', () => buildGutter(current));
-  if (document.fonts) document.fonts.ready.then(() => buildGutter(current));
+  window.addEventListener('resize', refreshGutter);
+  if (document.fonts) document.fonts.ready.then(refreshGutter);
   if (!route()) activate('about', null, false);
 
   // ---------- shared actions ----------
@@ -1071,6 +1133,7 @@
   const term = document.getElementById('terminal');
   const termOut = document.getElementById('term-out');
   const termIn = document.getElementById('term-in');
+  const terminalBtn = document.getElementById('terminal-btn');
   const cmdHistory = []; let histPos = 0;
   const termPrint = (text, cls) => {
     const d = document.createElement('div');
@@ -1082,9 +1145,12 @@
   function toggleTerminal(show){
     const open = (show === undefined) ? term.hidden : show;
     term.hidden = !open;
+    terminalBtn.setAttribute('aria-expanded', String(open));
     if (open){
       if (!termOut.children.length) termPrint('Navigation-only terminal: it does not run programs. Type "help".', 'c');
       termIn.focus();
+    } else if (term.contains(document.activeElement)){
+      terminalBtn.focus();
     }
   }
   const commands = {
@@ -1097,19 +1163,21 @@
     },
     ls(){ termPrint(Object.keys(FILE_TABS).join('  ')); },
     cat(a){
+      if (!a.length) return termPrint('usage: cat <file>  (try "ls")');
       const tab = FILE_TABS[a[0]];
-      if (!tab) return termPrint('cat: ' + (a[0] || '') + ': no such file (try ls)');
+      if (!tab) return termPrint('cat: ' + a[0] + ': no such file (try "ls")');
       activate(tab, null);
     },
     projects(){ projectNames().forEach((n, i) => termPrint((i + 1) + '. ' + n)); termPrint('Use "open <name|number>" to jump to one.', 'c'); },
     open(a){
+      if (!a.length) return termPrint('usage: open <project name|number>  (try "projects")');
       const i = findProject(a.join(' '));
       if (i < 0) return termPrint('open: unknown project. Try "projects".');
       activate('projects', i);
     },
     skills(){ document.querySelectorAll('#skills .json-line').forEach(l => termPrint(l.textContent)); },
     contact(){ document.querySelectorAll('#contact .contact-row').forEach(r => termPrint([...r.children].map(c => c.textContent).join(': '))); },
-    resume(){ downloadResume(); },
+    resume(){ termPrint('Downloading Said_Elhefny_Resume.pdf…', 'c'); downloadResume(); },
     github(){ window.open(GITHUB, '_blank', 'noopener'); },
     clear(){ termOut.textContent = ''; },
     exit(){ toggleTerminal(false); }
@@ -1133,7 +1201,7 @@
     }
   });
   document.getElementById('terminal-close').addEventListener('click', () => toggleTerminal(false));
-  document.getElementById('terminal-btn').addEventListener('click', () => toggleTerminal());
+  terminalBtn.addEventListener('click', () => toggleTerminal());
 
   // ---------- command palette ----------
   const palette = document.getElementById('palette');
@@ -1141,7 +1209,8 @@
   const pList = document.getElementById('palette-list');
   const paletteBtn = document.getElementById('palette-btn');
   let pItems = [], pIndex = 0, lastFocus = null;
-  if (/Mac|iPhone|iPad/.test(navigator.platform)) paletteBtn.textContent = '⌘P';
+  const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  if (/mac|iphone|ipad|ios/i.test(platform)) paletteBtn.textContent = '⌘P';
 
   const allItems = () => [
     ...Object.entries(FILE_TABS).map(([f, t]) => ({ label:f, hint:'file', run:() => activate(t, null) })),
@@ -1151,12 +1220,28 @@
     { label:'Open GitHub profile', hint:'action', run:() => window.open(GITHUB, '_blank', 'noopener') },
     { label:'Email me', hint:'action', run:() => { location.href = 'mailto:said.m.n.w.o@gmail.com'; } }
   ];
-  // subsequence match, so "bt" finds backtester.py
-  const matches = (q, s) => { q = q.toLowerCase(); s = s.toLowerCase(); let i = 0; for (const ch of s){ if (ch === q[i]) i++; } return i === q.length; };
+  // fuzzy match: substring beats scattered letters, so "bt" finds backtester.py
+  function matchScore(q, s){
+    q = q.toLowerCase(); s = s.toLowerCase();
+    if (!q) return 0;
+    const at = s.indexOf(q);
+    if (at >= 0) return 1000 - at;
+    let i = 0, score = 0, last = -2;
+    for (let j = 0; j < s.length && i < q.length; j++){
+      if (s[j] !== q[i]) continue;
+      score += 1 + (j === last + 1 ? 4 : 0) - Math.min(j, 20) * 0.1;
+      last = j; i++;
+    }
+    return i === q.length ? score : -1;
+  }
 
   function renderPalette(){
     const q = pInput.value.trim();
-    pItems = allItems().filter(it => matches(q, it.label + ' ' + it.hint));
+    pItems = allItems()
+      .map(it => ({ it, score: matchScore(q, it.label + ' ' + it.hint) }))
+      .filter(x => x.score >= 0)
+      .sort((a, b) => b.score - a.score)
+      .map(x => x.it);
     pIndex = Math.min(pIndex, Math.max(pItems.length - 1, 0));
     pList.textContent = '';
     pItems.forEach((it, i) => {
@@ -1171,15 +1256,30 @@
     });
     if (!pItems.length){ const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No matches'; pList.appendChild(li); }
     pInput.setAttribute('aria-activedescendant', pItems.length ? 'pi-' + pIndex : '');
-    const sel = pList.children[pIndex]; if (sel) sel.scrollIntoView({ block:'nearest' });
+    if (pItems.length){ const sel = pList.children[pIndex]; if (sel) sel.scrollIntoView({ block:'nearest' }); }
   }
-  function openPalette(){ lastFocus = document.activeElement; palette.hidden = false; pInput.value = ''; pIndex = 0; renderPalette(); pInput.focus(); }
-  function closePalette(){ palette.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function openPalette(){
+    lastFocus = document.activeElement;
+    palette.hidden = false;
+    pInput.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('palette-open');
+    pInput.value = ''; pIndex = 0;
+    renderPalette();
+    pInput.focus();
+  }
+  function closePalette(){
+    palette.hidden = true;
+    pInput.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('palette-open');
+    const fallback = document.getElementById('main-content');
+    const target = (lastFocus && lastFocus !== document.body && document.contains(lastFocus)) ? lastFocus : fallback;
+    if (target && target.focus) target.focus({ preventScroll:true });
+  }
   function runItem(i){ const it = pItems[i]; if (!it) return; closePalette(); it.run(); }
 
   pInput.addEventListener('input', () => { pIndex = 0; renderPalette(); });
   pInput.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown'){ e.preventDefault(); pIndex = Math.min(pIndex + 1, pItems.length - 1); renderPalette(); }
+    if (e.key === 'ArrowDown'){ e.preventDefault(); pIndex = Math.min(pIndex + 1, Math.max(pItems.length - 1, 0)); renderPalette(); }
     else if (e.key === 'ArrowUp'){ e.preventDefault(); pIndex = Math.max(pIndex - 1, 0); renderPalette(); }
     else if (e.key === 'Enter'){ e.preventDefault(); runItem(pIndex); }
     else if (e.key === 'Escape'){ e.preventDefault(); closePalette(); }
@@ -1190,7 +1290,8 @@
 
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && ['p','k'].includes(e.key.toLowerCase())){ e.preventDefault(); if (palette.hidden) openPalette(); else closePalette(); }
-    else if (e.ctrlKey && e.key === '`'){ e.preventDefault(); toggleTerminal(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key === '`'){ e.preventDefault(); toggleTerminal(); }
+    else if (e.key === 'Escape' && !palette.hidden){ closePalette(); }
   });
 </script>
 
