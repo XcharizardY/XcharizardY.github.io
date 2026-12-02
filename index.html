@@ -452,6 +452,13 @@
     font-family:'IBM Plex Mono', monospace;
     font-size:12px; color:var(--dim);
   }
+  .download-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; line-height:1.7; color:var(--dim);
+    max-width:78ch; margin:-4px 0 16px;
+  }
+  .download-note code{ font-family:inherit; color:var(--text); }
+  .download-note .project-link{ white-space:nowrap; }
 
   /* ---------- project jump highlight ---------- */
   .project.flash{ animation:flash 1.4s ease; }
@@ -758,8 +765,9 @@
               <p>A local-first enterprise AI knowledge platform. Employees ask questions over company documents and get grounded answers with citations, while access control is enforced before retrieval and before anything reaches the model.</p>
               <div class="download-row">
                 <a class="btn" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip" aria-label="Download for Windows: CyberShadow 0.2.0, 208 MB ZIP">download for Windows ↓</a>
-                <span class="download-meta">v0.2.0 · Windows 10/11 x64 · 208 MB · unsigned</span>
+                <span class="download-meta">v0.2.0 · Windows 10/11 x64 · 208 MB</span>
               </div>
+              <p class="download-note">Unzip it, then run <code>CyberShadow.exe</code>. First launch asks for a Personal workspace or a Company server. Unsigned build — Windows may show a SmartScreen warning. <a class="project-link" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/tag/cybershadow-v0.2.0">release notes &amp; SHA-256 →</a></p>
               <ul>
                 <li>Designed so authorization happens before retrieval and context construction — the LLM never decides who can see what</li>
                 <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding, and security</li>
