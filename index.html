@@ -444,6 +444,15 @@
   }
   .btn:hover{ background:rgba(227,161,63,.12); }
 
+  .download-row{
+    display:flex; align-items:center; flex-wrap:wrap;
+    gap:8px 14px; margin:0 0 16px;
+  }
+  .download-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--dim);
+  }
+
   /* ---------- project jump highlight ---------- */
   .project.flash{ animation:flash 1.4s ease; }
   @keyframes flash{
@@ -747,6 +756,10 @@
                 <span class="tag accent">in development</span>
               </div>
               <p>A local-first enterprise AI knowledge platform. Employees ask questions over company documents and get grounded answers with citations, while access control is enforced before retrieval and before anything reaches the model.</p>
+              <div class="download-row">
+                <a class="btn" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip" aria-label="Download for Windows: CyberShadow 0.2.0, 208 MB ZIP">download for Windows ↓</a>
+                <span class="download-meta">v0.2.0 · Windows 10/11 x64 · 208 MB · unsigned</span>
+              </div>
               <ul>
                 <li>Designed so authorization happens before retrieval and context construction — the LLM never decides who can see what</li>
                 <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding, and security</li>
@@ -859,7 +872,7 @@
                 <span class="project-title">Where it stands</span>
                 <span class="project-meta">Nov 30, 2026</span>
               </div>
-              <p>Current state as of the latest committed work (Nov 30, 2026). CyberShadow is an installable Windows desktop app with two workspace types: a local Personal workspace and a Company workspace that connects to a shared HTTPS server. It is still in development. All quality numbers below are single runs on synthetic benchmark corpora, not production measurements. See the <a class="project-link" href="#projects/cybershadow">project card</a> for the full description.</p>
+              <p>Current state as of the latest committed work (Nov 30, 2026). CyberShadow is an installable Windows desktop app with two workspace types: a local Personal workspace and a Company workspace that connects to a shared HTTPS server. It is still in development. All quality numbers below are single runs on synthetic benchmark corpora, not production measurements. See the <a class="project-link" href="#projects/cybershadow">project card</a> for the full description and the Windows download.</p>
               <ul>
                 <li>Personal keeps its database on one computer; Company shares accounts, encrypted files and chat through a central server. Employees join by invitation, choose their own password, and can switch the installed app between Company and Personal data</li>
                 <li>Authorization runs before retrieval and context construction, so the model never decides who can see what. Document lists are paginated in SQL, and one ACL decision serves retrieval, chat, MCP and HTTP</li>
@@ -1118,6 +1131,7 @@
   const FILE_TABS = { 'about.md':'about', 'experience.md':'experience', 'education.md':'education', 'projects.js':'projects', 'skills.json':'skills', 'devlog.md':'devlog', 'contact.txt':'contact' };
   const GITHUB = 'https://github.com/XcharizardY';
   const RESUME = 'Said_Elhefny_Resume.pdf';
+  const CYBERSHADOW_DOWNLOAD = 'https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip';
   const cards = () => document.querySelectorAll('#projects .project');
   const projectNames = () => [...cards()].map(c => c.querySelector('.project-title').textContent.replace(/^\s*\d+\s*/, '').trim());
   const fileButtons = document.querySelectorAll('.tree .nested .tab-trigger');
@@ -1176,6 +1190,11 @@
     a.href = RESUME; a.download = '';
     document.body.appendChild(a); a.click(); a.remove();
   }
+  function downloadCyberShadow(){
+    const a = document.createElement('a');
+    a.href = CYBERSHADOW_DOWNLOAD; a.download = '';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
   function findProject(q){
     q = q.toLowerCase().trim();
     if (!q) return -1;
@@ -1213,8 +1232,9 @@
       ['help             list commands', 'ls               list files', 'cat <file>       open a file, e.g. cat skills.json',
        'projects         list projects', 'open <project>   jump to a project by name or number',
        'skills           print skills.json', 'contact          print contact details',
-       'resume           download the resume PDF', 'github           open my GitHub profile',
-       'clear            clear the terminal', 'exit             close the terminal'].forEach(l => termPrint(l));
+       'resume           download the resume PDF', 'cybershadow      download the Windows app',
+       'github           open my GitHub profile', 'clear            clear the terminal',
+       'exit             close the terminal'].forEach(l => termPrint(l));
     },
     ls(){ termPrint(Object.keys(FILE_TABS).join('  ')); },
     cat(a){
@@ -1233,6 +1253,7 @@
     skills(){ document.querySelectorAll('#skills .json-line').forEach(l => termPrint(l.textContent)); },
     contact(){ document.querySelectorAll('#contact .contact-row').forEach(r => termPrint([...r.children].map(c => c.textContent).join(': '))); },
     resume(){ termPrint('Downloading Said_Elhefny_Resume.pdf…', 'c'); downloadResume(); },
+    cybershadow(){ termPrint('Downloading CyberShadow 0.2.0 for Windows…', 'c'); downloadCyberShadow(); },
     github(){ window.open(GITHUB, '_blank', 'noopener'); },
     clear(){ termOut.textContent = ''; },
     exit(){ toggleTerminal(false); }
@@ -1272,6 +1293,7 @@
     ...[...fileButtons].map((b, i) => ({ label:b.textContent.trim(), hint:'project · ' + projectNames()[i], run:() => activate('projects', i) })),
     { label:'Toggle terminal', hint:'action · Ctrl+`', run:() => toggleTerminal() },
     { label:'Download resume (PDF)', hint:'action', run:downloadResume },
+    { label:'Download CyberShadow (Windows)', hint:'action · 208 MB', run:downloadCyberShadow },
     { label:'Open GitHub profile', hint:'action', run:() => window.open(GITHUB, '_blank', 'noopener') },
     { label:'Email me', hint:'action', run:() => { location.href = 'mailto:said.m.n.w.o@gmail.com'; } }
   ];
