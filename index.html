@@ -56,6 +56,7 @@
     --rose:          #d9707a;
     --violet:        #9a8cd9;
     --focus:         #e3a13f;
+    --measure:       62ch;
   }
 
   *{ box-sizing:border-box; }
@@ -307,7 +308,7 @@
     color:var(--text);
     font-family:'IBM Plex Sans', sans-serif;
     font-size:15px;
-    max-width:62ch;
+    max-width:var(--measure);
     margin:0 0 16px;
     text-wrap:pretty;
   }
@@ -362,7 +363,7 @@
     font-size:14px;
     font-family:'IBM Plex Sans', sans-serif;
     margin:0 0 10px;
-    max-width:70ch;
+    max-width:var(--measure);
     text-wrap:pretty;
   }
   .project ul{
@@ -370,7 +371,7 @@
     color:var(--text);
     font-size:13.5px;
   }
-  .project li{ margin-bottom:4px; text-wrap:pretty; }
+  .project li{ margin-bottom:4px; max-width:var(--measure); text-wrap:pretty; }
   .project-meta{
     font-family:'IBM Plex Mono', monospace;
     font-size:12px;
@@ -541,7 +542,7 @@
     <div class="dots" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
     <p class="titlebar-name">said-elhefny — portfolio — visual studio code</p>
     <div class="titlebar-actions">
-      <button class="kbd-btn" id="palette-btn" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="palette">Ctrl+P</button>
+      <button class="kbd-btn" id="palette-btn" type="button" aria-label="Open command palette, Ctrl+P" aria-haspopup="dialog" aria-controls="palette">Ctrl+P</button>
       <button class="kbd-btn" id="terminal-btn" type="button" aria-label="Toggle terminal" aria-expanded="false" aria-controls="terminal">Terminal</button>
     </div>
   </div>
@@ -1264,7 +1265,7 @@
   const paletteBtn = document.getElementById('palette-btn');
   let pItems = [], pIndex = 0, lastFocus = null;
   const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  if (/mac|iphone|ipad|ios/i.test(platform)) paletteBtn.textContent = '⌘P';
+  if (/mac|iphone|ipad|ios/i.test(platform)){ paletteBtn.textContent = '⌘P'; paletteBtn.setAttribute('aria-label', 'Open command palette, ⌘P'); }
 
   const allItems = () => [
     ...Object.entries(FILE_TABS).map(([f, t]) => ({ label:f, hint:'file', run:() => activate(t, null) })),
