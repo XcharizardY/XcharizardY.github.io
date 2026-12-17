@@ -521,6 +521,41 @@
   .terminal-line .prompt{ color:var(--teal); white-space:nowrap; }
   .terminal-line input{ flex:1; min-width:0; background:transparent; border:0; outline:none; color:var(--text); font:inherit; }
 
+  /* ---------- actions, disclosures, flow ---------- */
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 24px; }
+  .btn.primary{ background:var(--amber); color:#1b1d23; font-weight:600; }
+  .btn.primary:hover{ background:#f0b455; }
+  .copy-btn{
+    font:inherit; font-size:12px; color:var(--muted); background:transparent;
+    border:1px solid var(--border); border-radius:5px; padding:2px 9px; cursor:pointer;
+  }
+  .copy-btn:hover{ color:var(--text); border-color:var(--muted); }
+  details.more summary{
+    width:fit-content; padding:6px 0; cursor:pointer;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal);
+  }
+  details.more summary:hover{ color:var(--text); }
+  .project.week-card{ padding:0; margin-bottom:10px; }
+  details.week summary{
+    display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; flex-wrap:wrap;
+    padding:10px 18px; cursor:pointer; list-style:none; border-radius:8px;
+  }
+  details.week summary::-webkit-details-marker{ display:none; }
+  details.week summary:hover{ background:rgba(255,255,255,.02); }
+  details.week summary .project-title::before{ content:'▸ '; color:var(--amber); }
+  details.week[open] summary .project-title::before{ content:'▾ '; }
+  details.week > ul{ margin:4px 18px 0; }
+  details.week > .tag-row{ margin:14px 18px 16px; }
+  .flow{
+    list-style:none; margin:0 0 16px; padding:0;
+    display:flex; flex-wrap:wrap; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);
+  }
+  .project .flow li{ display:flex; align-items:center; gap:8px; margin:0; }
+  .flow li span{ padding:4px 9px; border:1px solid var(--border); border-radius:6px; background:var(--panel-raised); }
+  .flow li:not(:last-child)::after{ content:'→'; color:var(--amber); }
+  .flow li:last-child span{ color:var(--teal); border-color:var(--teal); }
+
   @media (max-width:760px){
     .window{ margin:0; border-radius:0; }
     .body-grid{ grid-template-columns:1fr; }
@@ -575,8 +610,8 @@
         <li>
           <div class="folder-label"><span class="icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span> projects</div>
           <ul class="nested">
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> hft_scanner.cpp</button></li>
             <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> cybershadow.md</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> hft_scanner.cpp</button></li>
             <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> finance_tracker.py</button></li>
             <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> file_organizer.py</button></li>
             <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> backtester.py</button></li>
@@ -621,36 +656,40 @@
             </p>
 
             <p class="body-text">
-              I build reliable, efficient systems and desktop applications — from a multithreaded
-              C++20 cross-exchange market-data scanner and a historical backtesting engine for crypto
-              markets to a full project-management dashboard for freelancers. My work spans C++,
-              Python, and Java, usually with a database underneath, a clean UI on top, and real
-              attention paid to the details: concurrency, data persistence, error handling, and
-              secure API integrations.
+              I build desktop apps and backend systems in Python, C++ and Java. My main project is
+              CyberShadow, a local-first AI assistant for company documents that checks permissions
+              before the model sees any data. I've also built a real-time crypto order book scanner
+              in C++20 and several desktop tools.
             </p>
 
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip">download CyberShadow ↓</a>
+              <a class="btn" href="Said_Elhefny_Resume.pdf" target="_blank" rel="noopener">view resume</a>
+              <a class="btn" href="#contact">get in touch</a>
+            </div>
+
             <p class="body-text">
-              I finished high school in July 2026 and start a BS in Software Development at the
-              University of Silicon Valley in 2027. Until then I'm building — currently CyberShadow, a
-              local-first enterprise AI knowledge platform — while taking on
-              freelance projects through Upwork. I completed Harvard's CS50x in 2026. I'm drawn to open source and want to build
-              a long-term engineering career contributing to widely-used software like Ubuntu.
+              I finished high school in 2026 and start a BS in Software Development at the
+              University of Silicon Valley in 2027. Until then I'm building and taking on freelance
+              projects through Upwork. I completed Harvard's CS50x in 2026. I'm drawn to open source
+              and want to build a long-term engineering career contributing to widely-used software
+              like Ubuntu.
             </p>
 
             <p class="featured-label">// selected work</p>
             <div class="featured">
+              <a href="#projects/cybershadow">
+                <span class="f-name">CyberShadow</span>
+                <span class="f-desc">Local-first AI knowledge app where access control runs before retrieval, so the model never decides who sees what.</span>
+                <span class="f-stack">RAG · Ollama · MCP</span>
+              </a>
               <a href="#projects/hftscanner">
                 <span class="f-name">HFTScanner</span>
                 <span class="f-desc">Real-time cross-exchange order-book scanner with checksum validation and a risk-gated execution engine.</span>
                 <span class="f-stack">C++20 · WebSockets</span>
               </a>
-              <a href="#projects/cybershadow">
-                <span class="f-name">CyberShadow</span>
-                <span class="f-desc">Local-first AI knowledge platform where access control runs before retrieval, so the model never decides who sees what.</span>
-                <span class="f-stack">RAG · Ollama · MCP</span>
-              </a>
               <a href="#projects/financetracker">
-                <span class="f-name">Finance Tracker Pro</span>
+                <span class="f-name">FinanceTracker</span>
                 <span class="f-desc">Desktop finance manager with a live dashboard, multi-account CSV import, and optional AI insights.</span>
                 <span class="f-stack">Python · PyQt6 · pandas</span>
               </a>
@@ -668,8 +707,6 @@
               <span class="tag">REST APIs</span>
               <span class="tag">HTML / CSS / JS</span>
             </div>
-
-            <p class="body-text"><a class="btn" href="Said_Elhefny_Resume.pdf" download>↓ download resume.pdf</a></p>
           </section>
 
           <!-- EXPERIENCE -->
@@ -687,7 +724,7 @@
               <ul>
                 <li>Independently manage the full project lifecycle: requirements, architecture, development, testing, and client communication</li>
                 <li>Translate loosely-defined client briefs into scoped, working software</li>
-                <li>Delivered production-quality desktop applications, several of which are now published as open-source references — see Projects</li>
+                <li>Delivered desktop applications, several of which are now published as open-source references — see Projects</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQLite</span><span class="tag">Client Communication</span>
@@ -721,11 +758,12 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">American Islamic School</span>
-                <span class="project-meta">Aug 2022 — Jul 2026</span>
+                <span class="project-title">American Islamic High School</span>
+                <span class="project-meta">2022 — 2026</span>
               </div>
               <p>High School Diploma · Canada</p>
-              <p>Completed a college-preparatory curriculum with a strong focus on mathematics and computer science, graduating on July 12, 2026. <a class="project-link" href="https://drive.google.com/file/d/1_BmXwIBSwf3oqmHre8NeXmWnwB-Ksrs9/view?usp=drive_link" target="_blank" rel="noopener">view diploma →</a></p>
+              <p>Founding Graduate, member of the school's first graduating class.</p>
+              <p>Completed a college-preparatory curriculum with a strong focus on mathematics and computer science. <a class="project-link" href="https://drive.google.com/file/d/1_BmXwIBSwf3oqmHre8NeXmWnwB-Ksrs9/view?usp=drive_link" target="_blank" rel="noopener">view diploma →</a></p>
               <div class="tag-row">
                 <span class="tag">Mathematics</span><span class="tag">Computer Science</span>
               </div>
@@ -739,7 +777,39 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title"><span class="fn">01</span> HFTScanner</span>
+                <span class="project-title"><span class="fn">01</span> CyberShadow</span>
+                <span class="tag accent">in development</span>
+              </div>
+              <p>A local-first AI knowledge app for teams. Ask questions about your documents and get answers with citations. Permissions are enforced before retrieval, so the model only sees what the user is allowed to read.</p>
+              <ol class="flow" aria-label="How CyberShadow answers a question">
+                <li><span>you ask</span></li>
+                <li><span>check permissions</span></li>
+                <li><span>search allowed docs</span></li>
+                <li><span>local model</span></li>
+                <li><span>cited answer</span></li>
+              </ol>
+              <div class="download-row">
+                <a class="btn" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip" aria-label="Download for Windows: CyberShadow 0.2.0, 208 MB ZIP">download for Windows ↓</a>
+                <span class="download-meta">v0.2.0 · Windows 10/11 x64 · 208 MB</span>
+              </div>
+              <p class="download-note">Unzip it, then run <code>CyberShadow.exe</code>. First launch asks for a Personal workspace or a Company server. Unsigned build — Windows may show a SmartScreen warning. <a class="project-link" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/tag/cybershadow-v0.2.0">release notes &amp; SHA-256 →</a></p>
+              <ul>
+                <li>Authorization happens before retrieval and context construction — the LLM never decides who can see what</li>
+                <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding, and security</li>
+                <li>Built for local/on-prem models via Ollama, with a visible privacy mode and no silent cloud fallback</li>
+                <li>MCP server that exposes the same permission layer to compatible AI clients through scoped, revocable, read-only tokens</li>
+                <li>Tool-calling assistant that can search permitted documents and calculate exactly; file writes are only proposed and need explicit, signed human approval</li>
+                <li>Prompt-injection defence evaluated with and without the sanitizer; on a fresh 67-question synthetic set it scored 63/67 with zero unauthorized answers and zero injection leaks (single run)</li>
+                <li>Company-network deployment profile with internal-CA HTTPS, SQLCipher database encryption, encrypted group and direct chat, and audited admin controls</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">MCP</span><span class="tag">Access Control</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLCipher</span>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="project-head">
+                <span class="project-title"><span class="fn">02</span> HFTScanner</span>
                 <a class="project-link" href="https://github.com/XcharizardY/HFTScanner" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
               <p>A cross-exchange (Binance/Kraken) HFT arbitrage scanner written in C++20. Keeps live order books from multiple exchanges synchronized and detects spread opportunities in real time, behind a risk-gated execution engine.</p>
@@ -759,41 +829,16 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title"><span class="fn">02</span> CyberShadow</span>
-                <span class="tag accent">in development</span>
-              </div>
-              <p>A local-first enterprise AI knowledge platform. Employees ask questions over company documents and get grounded answers with citations, while access control is enforced before retrieval and before anything reaches the model.</p>
-              <div class="download-row">
-                <a class="btn" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip" aria-label="Download for Windows: CyberShadow 0.2.0, 208 MB ZIP">download for Windows ↓</a>
-                <span class="download-meta">v0.2.0 · Windows 10/11 x64 · 208 MB</span>
-              </div>
-              <p class="download-note">Unzip it, then run <code>CyberShadow.exe</code>. First launch asks for a Personal workspace or a Company server. Unsigned build — Windows may show a SmartScreen warning. <a class="project-link" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/tag/cybershadow-v0.2.0">release notes &amp; SHA-256 →</a></p>
-              <ul>
-                <li>Designed so authorization happens before retrieval and context construction — the LLM never decides who can see what</li>
-                <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding, and security</li>
-                <li>Built for local/on-prem models via Ollama, with a visible privacy mode and no silent cloud fallback</li>
-                <li>MCP server that exposes the same permission layer to compatible AI clients through scoped, revocable, read-only tokens</li>
-                <li>Tool-calling assistant that can search permitted documents and calculate exactly; file writes are only proposed and need explicit, signed human approval</li>
-                <li>Prompt-injection defence evaluated with and without the sanitizer; on a fresh 67-question synthetic set it scored 63/67 with zero unauthorized answers and zero injection leaks (single run)</li>
-                <li>Company-network deployment profile with internal-CA HTTPS, SQLCipher database encryption, encrypted group and direct chat, and audited admin controls</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">MCP</span><span class="tag">Access Control</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLCipher</span>
-              </div>
-            </div>
-
-            <div class="project">
-              <div class="project-head">
-                <span class="project-title"><span class="fn">03</span> Finance Tracker Pro</span>
+                <span class="project-title"><span class="fn">03</span> FinanceTracker</span>
                 <a class="project-link" href="https://github.com/XcharizardY/FinanceTracker" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
-              <p>A desktop personal finance manager built with PyQt6, pandas, and matplotlib. Tracks income, expenses, savings, accounts, and categories through a live dashboard, plus a full suite of optional AI features backed by the OpenAI API.</p>
+              <p>A desktop personal finance app built with PyQt6, pandas and matplotlib. Track income, expenses, accounts and budgets, with optional Google Gemini insights and an offline engine that works without an API key.</p>
               <ul>
-                <li>Multi-file CSV import, manual entry, and multi-account support</li>
-                <li>Dashboard cards, income/expense trend chart, and expense distribution pie chart</li>
-                <li>Editable savings goal tracking with chart export to PNG</li>
-                <li>Optional AI insights, budget advice, fraud checks, chat, and category suggestions — thread-safe asynchronous OpenAI calls with a local offline fallback engine</li>
-                <li>Autosave with session restore and automatic update checks</li>
+                <li>Dashboard with cash flow and spending charts, savings goals and per-month category budgets</li>
+                <li>CSV import with validation and duplicate detection, including Arabic-Indic amounts</li>
+                <li>Optional app lock that encrypts saved data and backups at rest (scrypt + Fernet)</li>
+                <li>Automatic daily backups with restore, plus autosave and session restore</li>
+                <li>AI insights, budget advice, anomaly checks and auto-categorization, with a local offline fallback</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">pandas</span><span class="tag">matplotlib</span>
@@ -802,16 +847,16 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title"><span class="fn">04</span> FileOrganizerStealth</span>
+                <span class="project-title"><span class="fn">04</span> FileOrganizer</span>
                 <a class="project-link" href="https://github.com/XcharizardY/FileOrganizerStealth" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
-              <p>A system utility that silently organizes files in the background. Developed in Python with interactive configuration dialogs built using PyQt, it routes files to custom local or cloud destinations by type — controlled entirely from the Windows system tray.</p>
+              <p>A Windows tray app that watches folders like Downloads and sorts new files by type into the destinations you choose. Built with Python and PyQt6.</p>
               <ul>
-                <li>Watches multiple high-traffic folders at once, mapping categories to custom drives or cloud folders</li>
-                <li>Recognizes and routes 10 file categories, from images and documents to code, archives, and executables, with optional exact file-type subfolders (PDF/, DOCX/)</li>
-                <li>Smart System Scan auto-detects Windows/OneDrive folders, with chronological sub-sorting by year/month</li>
-                <li>Windows registry checks for automatic startup persistence, for a seamless, install-and-forget experience</li>
-                <li>Rotating error log handlers plus collision handling and safety nets to skip locked files</li>
+                <li>Waits for a file to finish writing, then routes it by category, with optional file-type or year/month subfolders</li>
+                <li>Undo restores a moved file, after verifying it hasn't changed since</li>
+                <li>Duplicates can be renamed, skipped, or overwritten with a recoverable backup</li>
+                <li>Refuses unsafe destinations such as drive roots, Windows and Program Files</li>
+                <li>Rotating logs, bounded retries with backoff, and optional launch at Windows login</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Python</span><span class="tag">PyQt</span><span class="tag">Automation</span>
@@ -826,7 +871,7 @@
               <p>A cryptocurrency backtesting engine for evaluating trading strategies against historical market data. Pulls OHLCV candlestick data via ccxt, caches it locally in SQLite, and simulates a moving-average crossover strategy with realistic order execution.</p>
               <ul>
                 <li>Realistic trade execution modeling — next-bar open fills, exchange fees, and slippage</li>
-                <li>Advanced gap-detection that extrapolates the exchange's timestamp grid to catch missing candles without false positives</li>
+                <li>Gap detection that extrapolates the exchange's timestamp grid to catch missing candles without false positives</li>
                 <li>Full trade ledger with equity curve charting and exportable JSON/CSV performance reports</li>
                 <li>Fully configurable via CLI flags — symbol, timeframe, moving-average windows, starting cash, fees, and slippage</li>
               </ul>
@@ -840,7 +885,7 @@
                 <span class="project-title"><span class="fn">06</span> FreelanceDashboard</span>
                 <a class="project-link" href="https://github.com/XcharizardY/FreelanceDashboard" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
-              <p>A comprehensive desktop application for managing freelance workflows end-to-end — clients, projects, time tracking, and invoicing. Built with Java and JavaFX, styled with AtlantaFX, with data persistence handled locally using SQLite and JDBC.</p>
+              <p>A desktop app for managing freelance workflows end-to-end — clients, projects, time tracking, and invoicing. Built with Java and JavaFX, styled with AtlantaFX, with data persistence handled locally using SQLite and JDBC.</p>
               <ul>
                 <li>Dashboard with monthly revenue, active projects, hours tracked, and a revenue trend chart</li>
                 <li>Time Inbox: optional local window-activity tracking, reviewed and approved before it hits the billing ledger</li>
@@ -862,7 +907,7 @@
             <div class="json-line plain">{</div>
             <div class="json-line indent-1"><span class="fn">"programming_languages"</span>: [<span class="str">"C++"</span>, <span class="str">"Python"</span>, <span class="str">"Java"</span>, <span class="str">"JavaScript"</span>, <span class="str">"HTML/CSS"</span>],</div>
             <div class="json-line indent-1"><span class="fn">"desktop_ui_frameworks"</span>: [<span class="str">"JavaFX"</span>, <span class="str">"AtlantaFX"</span>, <span class="str">"PyQt6"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"databases_and_tools"</span>: [<span class="str">"SQLite"</span>, <span class="str">"Maven"</span>, <span class="str">"CMake"</span>, <span class="str">"Git"</span>, <span class="str">"GitHub"</span>, <span class="str">"Pandas"</span>, <span class="str">"Matplotlib"</span>, <span class="str">"OpenAI API"</span>],</div>
+            <div class="json-line indent-1"><span class="fn">"databases_and_tools"</span>: [<span class="str">"SQLite"</span>, <span class="str">"Maven"</span>, <span class="str">"CMake"</span>, <span class="str">"Git"</span>, <span class="str">"GitHub"</span>, <span class="str">"Pandas"</span>, <span class="str">"Matplotlib"</span>, <span class="str">"Gemini API"</span>],</div>
             <div class="json-line indent-1"><span class="fn">"concepts"</span>: [<span class="str">"OOP"</span>, <span class="str">"REST APIs"</span>, <span class="str">"WebSockets"</span>, <span class="str">"Multithreading"</span>, <span class="str">"Webhook Security"</span>, <span class="str">"Local Data Persistence"</span>, <span class="str">"CLI Design"</span>, <span class="str">"Automated Testing"</span>],</div>
             <div class="json-line indent-1"><span class="fn">"platforms"</span>: [<span class="str">"Linux"</span>, <span class="str">"Windows"</span>, <span class="str">"GitHub Pages"</span>],</div>
             <div class="json-line indent-1"><span class="fn">"languages_spoken"</span>: [<span class="str">"Arabic"</span>, <span class="str">"English"</span>],</div>
@@ -1078,7 +1123,7 @@
             <h2 class="hero-line">// Contact</h2>
             <p class="hero-sub">contact.txt</p>
 
-            <div class="contact-row"><span class="fn">email</span><a href="mailto:said.m.n.w.o@gmail.com">said.m.n.w.o@gmail.com</a></div>
+            <div class="contact-row"><span class="fn">email</span><a href="mailto:said.m.n.w.o@gmail.com">said.m.n.w.o@gmail.com</a><button class="copy-btn" type="button" data-copy="said.m.n.w.o@gmail.com" aria-live="polite">copy</button></div>
             <div class="contact-row"><span class="fn">github</span><a href="https://github.com/XcharizardY" target="_blank" rel="noopener">github.com/XcharizardY</a></div>
             <div class="contact-row"><span class="fn">linkedin</span><a href="https://www.linkedin.com/in/saidelhefny" target="_blank" rel="noopener">linkedin.com/in/saidelhefny</a></div>
             <div class="contact-row"><span class="fn">upwork</span><a href="https://www.upwork.com/freelancers/~01c6599680ea201946" target="_blank" rel="noopener">hire me on Upwork →</a></div>
@@ -1135,7 +1180,7 @@
     gutter.innerHTML = html;
   }
 
-  const SLUGS = ['hftscanner', 'cybershadow', 'financetracker', 'fileorganizer', 'cryptobacktester', 'freelancedashboard'];
+  const SLUGS = ['cybershadow', 'hftscanner', 'financetracker', 'fileorganizer', 'cryptobacktester', 'freelancedashboard'];
   const FILE_TABS = { 'about.md':'about', 'experience.md':'experience', 'education.md':'education', 'projects.js':'projects', 'skills.json':'skills', 'devlog.md':'devlog', 'contact.txt':'contact' };
   const GITHUB = 'https://github.com/XcharizardY';
   const RESUME = 'Said_Elhefny_Resume.pdf';
@@ -1166,7 +1211,8 @@
     } else {
       window.scrollTo({ top:0, left:0, behavior:'instant' });
     }
-    if (updateHash) history.replaceState(null, '', '#' + id + (el ? '/' + SLUGS[card] : ''));
+    const nextHash = '#' + id + (el ? '/' + SLUGS[card] : '');
+    if (updateHash && location.hash !== nextHash) history.pushState(null, '', nextHash);
   }
 
   triggers.forEach(t => t.addEventListener('click', () => activate(t.dataset.tab, t.dataset.card)));
@@ -1179,7 +1225,55 @@
     activate(tab, i >= 0 ? i : null, false);
     return true;
   }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => {
+    if (!route() && !location.hash) activate('about', null, false);
+  });
+
+  // Show the first three bullets of each project; the rest open on demand.
+  document.querySelectorAll('#projects .project ul').forEach(list => {
+    const extra = [...list.children].slice(3);
+    if (!extra.length) return;
+    const details = document.createElement('details');
+    details.className = 'more';
+    const summary = document.createElement('summary');
+    summary.textContent = `${extra.length} more ${extra.length === 1 ? 'detail' : 'details'}`;
+    const rest = document.createElement('ul');
+    rest.append(...extra);
+    details.append(summary, rest);
+    details.addEventListener('toggle', refreshGutter);
+    list.after(details);
+  });
+
+  // Collapse the weekly dev log entries. The first card ("Where it stands") stays open.
+  document.querySelectorAll('#devlog .project').forEach((entry, index) => {
+    const head = entry.querySelector('.project-head');
+    if (index === 0 || !head) return;
+    const details = document.createElement('details');
+    details.className = 'week';
+    const summary = document.createElement('summary');
+    summary.append(...head.childNodes);
+    head.remove();
+    details.append(summary, ...entry.children);
+    details.addEventListener('toggle', refreshGutter);
+    entry.classList.add('week-card');
+    entry.append(details);
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    let resetTimer = 0;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'copied ✓';
+      } catch {
+        const selection = window.getSelection();
+        if (selection && button.previousElementSibling) selection.selectAllChildren(button.previousElementSibling);
+        button.textContent = 'selected, press Ctrl+C';
+      }
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { button.textContent = 'copy'; }, 2500);
+    });
+  });
 
   let gutterFrame = 0;
   function refreshGutter(){
@@ -1259,7 +1353,7 @@
       activate('projects', i);
     },
     skills(){ document.querySelectorAll('#skills .json-line').forEach(l => termPrint(l.textContent)); },
-    contact(){ document.querySelectorAll('#contact .contact-row').forEach(r => termPrint([...r.children].map(c => c.textContent).join(': '))); },
+    contact(){ document.querySelectorAll('#contact .contact-row').forEach(r => termPrint([...r.children].filter(c => c.tagName !== 'BUTTON').map(c => c.textContent).join(': '))); },
     resume(){ termPrint('Downloading Said_Elhefny_Resume.pdf…', 'c'); downloadResume(); },
     cybershadow(){ termPrint('Downloading CyberShadow 0.2.0 for Windows…', 'c'); downloadCyberShadow(); },
     github(){ window.open(GITHUB, '_blank', 'noopener'); },
