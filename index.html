@@ -99,6 +99,7 @@
     outline-offset:2px;
   }
   #main-content:focus{ outline:none; }
+  #main-content:focus-visible{ outline:2px solid var(--focus); outline-offset:-4px; }
 
   code, .mono{ font-family:'IBM Plex Mono', monospace; }
   .muted{ color:var(--muted); }
@@ -344,6 +345,8 @@
     margin-bottom:8px;
   }
   .project-title{
+    margin:0;
+    line-height:1.5;
     font-family:'IBM Plex Mono', monospace;
     font-size:15px;
     color:var(--text);
@@ -387,7 +390,51 @@
     padding:14px 16px; background:var(--panel);
     color:var(--text);
   }
-  .featured a:hover{ border-color:var(--amber); }
+  .featured a{ transition:border-color .15s ease, background-color .15s ease; }
+  .featured a:hover, .featured a:focus-visible{ border-color:var(--amber); background:var(--panel-raised); }
+
+  .hero-pitch{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:clamp(17px,2vw,19px);
+    line-height:1.55;
+    color:var(--text);
+    max-width:var(--measure);
+    margin:0 0 18px;
+    text-wrap:pretty;
+  }
+  .kbd-hint{
+    margin:-8px 0 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; line-height:1.7;
+    color:var(--dim);
+  }
+  kbd{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:1px 6px;
+    border:1px solid var(--border);
+    border-bottom-width:2px;
+    border-radius:4px;
+    color:var(--text);
+    background:var(--panel);
+  }
+  @media (hover:none){ .kbd-hint{ display:none; } }
+
+  .tldr{
+    display:flex; flex-wrap:wrap; gap:6px 18px;
+    width:fit-content; max-width:100%;
+    margin:4px 0 16px; padding:10px 14px;
+    border:1px solid var(--border); border-radius:6px;
+    background:var(--panel-raised);
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; line-height:1.6;
+    color:var(--muted);
+  }
+  .tldr b{ color:var(--amber); font-weight:600; }
+  details.case-details > summary{
+    width:fit-content; margin-top:4px; padding:6px 0; cursor:pointer;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--teal);
+  }
+  details.case-details > summary:hover{ color:var(--text); }
   .featured .f-name{ display:block; font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; color:var(--amber); margin-bottom:6px; }
   .featured .f-desc{ display:block; font-size:13px; line-height:1.55; color:var(--muted); }
   .featured .f-stack{ display:block; margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--dim); }
@@ -395,7 +442,18 @@
 
   /* skills json */
   .json-line{ font-family:'IBM Plex Mono', monospace; font-size:14px; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   .indent-1{ padding-left:22px; }
+  .skills-json{ display:flex; flex-direction:column; gap:10px; margin-top:8px; line-height:1.6; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; }
+  .json-obj{ display:grid; grid-template-columns:max-content max-content; column-gap:14px; row-gap:12px; padding-left:22px; width:max-content; }
+  .json-line.kv{ display:contents; }
+  .json-line .k{ white-space:nowrap; }
+  .json-line .vals{ display:flex; flex-wrap:nowrap; column-gap:1ch; white-space:nowrap; }
+  .json-line .it, .json-line .b{ white-space:nowrap; color:var(--text); }
+  @media (max-width: 700px){
+    .json-obj{ grid-template-columns:max-content; row-gap:4px; padding-left:14px; }
+    .json-line .vals{ padding-left:14px; margin-bottom:10px; }
+  }
   .indent-2{ padding-left:44px; }
 
 
@@ -504,10 +562,16 @@
 
   /* ---------- terminal panel ---------- */
   .terminal{
-    background:var(--bg); border-top:1px solid var(--border);
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%); z-index:40;
+    width:min(1180px, 100%);
+    background:var(--bg); border:1px solid var(--border); border-bottom:0;
+    border-radius:10px 10px 0 0;
+    box-shadow:0 -20px 50px -20px rgba(0,0,0,.6);
     font-family:'IBM Plex Mono', monospace; font-size:12.5px;
   }
   .terminal[hidden]{ display:none; }
+  body.terminal-open{ padding-bottom:240px; }
+  @media (max-width:820px){ .terminal{ border-radius:0; border-left:0; border-right:0; } }
   .terminal-head{
     display:flex; justify-content:space-between; align-items:center;
     padding:6px 16px; border-bottom:1px solid var(--border);
@@ -556,6 +620,18 @@
   .flow li:not(:last-child)::after{ content:'→'; color:var(--amber); }
   .flow li:last-child span{ color:var(--teal); border-color:var(--teal); }
 
+  /* ---------- case study + screenshots ---------- */
+  .case{ margin-top:18px; padding-top:2px; border-top:1px dashed var(--border); }
+  .case-h{ margin:22px 0 8px; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:500; color:var(--muted); }
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:10px 0 12px; }
+  .stat{ padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--panel-raised); }
+  .stat b{ display:block; font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:var(--amber); }
+  .stat span{ display:block; margin-top:4px; font-size:12.5px; line-height:1.45; color:var(--muted); }
+  .shot{ margin:16px 0 4px; }
+  .shot img{ display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:8px; background:var(--panel-raised); }
+  .shot figcaption{ margin-top:6px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); }
+  .shot[hidden]{ display:none; }
+
   @media (max-width:760px){
     .window{ margin:0; border-radius:0; }
     .body-grid{ grid-template-columns:1fr; }
@@ -564,6 +640,16 @@
     .titlebar-name{ display:none; }
     .titlebar-actions{ margin-left:auto; }
     .tabbar button{ padding:11px 14px; }
+    /* scroll shadows: show there are more tabs off-screen */
+    .tabbar{
+      background:
+        linear-gradient(to right, var(--panel) 30%, transparent) left center / 28px 100% no-repeat local,
+        linear-gradient(to left, var(--panel) 30%, transparent) right center / 28px 100% no-repeat local,
+        linear-gradient(to right, rgba(0,0,0,.45), transparent) left center / 14px 100% no-repeat scroll,
+        linear-gradient(to left, rgba(0,0,0,.45), transparent) right center / 14px 100% no-repeat scroll,
+        var(--panel);
+    }
+    .stats{ grid-template-columns:repeat(2,1fr); }
     .pane{ padding:22px 18px 36px; }
     .project{ padding:16px; }
     .gutter{ display:none; }
@@ -610,12 +696,12 @@
         <li>
           <div class="folder-label"><span class="icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span> projects</div>
           <ul class="nested">
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> cybershadow.md</button></li>
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> hft_scanner.cpp</button></li>
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> finance_tracker.py</button></li>
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> file_organizer.py</button></li>
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> backtester.py</button></li>
-            <li><button class="tab-trigger" type="button" data-tab="projects"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> dashboard.java</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects" data-slug="cybershadow"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> cybershadow.md</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects" data-slug="hftscanner"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> hft_scanner.cpp</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects" data-slug="financetracker"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> finance_tracker.py</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects" data-slug="fileorganizer"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> file_organizer.py</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects" data-slug="cryptobacktester"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> backtester.py</button></li>
+            <li><button class="tab-trigger" type="button" data-tab="projects" data-slug="freelancedashboard"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> dashboard.java</button></li>
           </ul>
         </li>
         <li><button class="tab-trigger" type="button" data-tab="skills"><span class="icon"><svg viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2"/><path d="M16 3a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2"/></svg></span> skills.json</button></li>
@@ -635,7 +721,7 @@
         <button class="tab-trigger active" type="button" data-tab="about" aria-current="true">about<span class="dim-ext">.md</span></button>
         <button class="tab-trigger" type="button" data-tab="experience">experience<span class="dim-ext">.md</span></button>
         <button class="tab-trigger" type="button" data-tab="education">education<span class="dim-ext">.md</span></button>
-        <button class="tab-trigger" type="button" data-tab="projects">projects<span class="dim-ext">.js</span></button>
+        <button class="tab-trigger" type="button" data-tab="projects">projects<span class="dim-ext">.md</span></button>
         <button class="tab-trigger" type="button" data-tab="skills">skills<span class="dim-ext">.json</span></button>
         <button class="tab-trigger" type="button" data-tab="devlog">devlog<span class="dim-ext">.md</span></button>
         <button class="tab-trigger" type="button" data-tab="contact">contact<span class="dim-ext">.txt</span></button>
@@ -651,6 +737,8 @@
             <h1 class="hero-line">// Hi, I'm Said Elhefny</h1>
             <p class="hero-sub">Junior Software Engineer · Systems &amp; Open Source · Riyadh, Saudi Arabia</p>
 
+            <p class="hero-pitch">I build local-first desktop and backend software in C++, Python and Java, and I measure it before I claim it works.</p>
+
             <p class="body-text">
               <span class="kw">const</span> <span class="fn">status</span> = <span class="str">"open to junior software engineering roles"</span>;
             </p>
@@ -663,17 +751,18 @@
             </p>
 
             <div class="actions">
-              <a class="btn primary" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip">download CyberShadow ↓</a>
+              <a class="btn primary" href="#projects">view projects →</a>
               <a class="btn" href="Said_Elhefny_Resume.pdf" target="_blank" rel="noopener">view resume</a>
+              <a class="btn" href="https://github.com/XcharizardY" target="_blank" rel="noopener">GitHub ↗</a>
               <a class="btn" href="#contact">get in touch</a>
             </div>
+            <p class="kbd-hint">tip: press <kbd class="mod-key">Ctrl</kbd> <kbd>P</kbd> to jump anywhere, or open the terminal and type <code>help</code></p>
 
             <p class="body-text">
               I finished high school in 2026 and start a BS in Software Development at the
-              University of Silicon Valley in 2027. Until then I'm building and taking on freelance
-              projects through Upwork. I completed Harvard's CS50x in 2026. I'm drawn to open source
-              and want to build a long-term engineering career contributing to widely-used software
-              like Ubuntu.
+              University of Silicon Valley in 2027. Until then I'm building and shipping my own
+              projects, and I'm open to freelance work on Upwork. Longer term, I want to contribute to widely used open
+              source software like Ubuntu.
             </p>
 
             <p class="featured-label">// selected work</p>
@@ -716,19 +805,28 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Freelance Software Developer</span>
-                <span class="project-meta">Aug 2026 — Present</span>
+                <h3 class="project-title">Independent Software Projects</h3>
+                <span class="project-meta">2025 — Present</span>
               </div>
-              <p>Upwork · Remote · Riyadh, Saudi Arabia</p>
-              <p>Design and build custom desktop productivity tools and data utilities for clients, owning each project end-to-end — from scoping requirements through development, testing, and delivery. Work spans Python and Java, typically backed by a local SQLite database with a clean, maintainable UI layer on top.</p>
+              <p>Self-directed · Riyadh, Saudi Arabia</p>
+              <p>I plan, build, test and ship my own software from start to finish: desktop apps, backend services and tools, in Python, C++ and Java. Everything is public on GitHub, with written design decisions and test results.</p>
               <ul>
-                <li>Independently manage the full project lifecycle: requirements, architecture, development, testing, and client communication</li>
-                <li>Translate loosely-defined client briefs into scoped, working software</li>
-                <li>Delivered desktop applications, several of which are now published as open-source references — see Projects</li>
+                <li>Shipped a downloadable Windows build of CyberShadow, with release notes, SHA-256 checksums and a documented evaluation</li>
+                <li>Write architecture decision records and test reports, and keep automated test suites passing (CyberShadow: 417 tests)</li>
+                <li>Use Git and GitHub throughout: issues, releases and readable commit history</li>
               </ul>
               <div class="tag-row">
-                <span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQLite</span><span class="tag">Client Communication</span>
+                <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">SQLite</span><span class="tag">Testing</span>
               </div>
+            </div>
+
+            <div class="project">
+              <div class="project-head">
+                <h3 class="project-title">Freelance</h3>
+                <span class="project-meta">open to work</span>
+              </div>
+              <p>Upwork · Remote</p>
+              <p>Available for small desktop apps, Python automation and data tools. No completed client projects yet. See Projects for what I can build.</p>
             </div>
           </section>
 
@@ -739,7 +837,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">University of Silicon Valley</span>
+                <h3 class="project-title">University of Silicon Valley</h3>
                 <span class="project-meta">Starts 2027</span>
               </div>
               <p>BS in Software Development · Incoming student.</p>
@@ -747,7 +845,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Harvard CS50x</span>
+                <h3 class="project-title">Harvard CS50x</h3>
                 <span class="project-meta">2026</span>
               </div>
               <p>Harvard's introduction to computer science and programming — completed alongside my own projects. <a class="project-link" href="https://drive.google.com/file/d/17t5QeTutW0yo6tGBadE-8RYHjPtImXgc/view?usp=sharing" target="_blank" rel="noopener">view certificate →</a></p>
@@ -758,7 +856,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">American Islamic High School</span>
+                <h3 class="project-title">American Islamic High School</h3>
                 <span class="project-meta">2022 — 2026</span>
               </div>
               <p>High School Diploma · Canada</p>
@@ -773,14 +871,19 @@
           <!-- PROJECTS -->
           <section id="projects">
             <h2 class="hero-line">// Projects</h2>
-            <p class="hero-sub">a look at what I've shipped</p>
+            <p class="hero-sub">selected projects · six apps and tools</p>
 
-            <div class="project">
+            <div class="project" data-slug="cybershadow">
               <div class="project-head">
-                <span class="project-title"><span class="fn">01</span> CyberShadow</span>
+                <h3 class="project-title"><span class="fn">01</span> CyberShadow</h3>
                 <span class="tag accent">in development</span>
               </div>
               <p>A local-first AI knowledge app for teams. Ask questions about your documents and get answers with citations. Permissions are enforced before retrieval, so the model only sees what the user is allowed to read.</p>
+              <p class="tldr" aria-label="Key results">
+                <span><b>41/44</b> held-out questions correct</span>
+                <span><b>0</b> unauthorized answers in 67</span>
+                <span><b>100%</b> local, via Ollama</span>
+              </p>
               <ol class="flow" aria-label="How CyberShadow answers a question">
                 <li><span>you ask</span></li>
                 <li><span>check permissions</span></li>
@@ -793,29 +896,63 @@
                 <span class="download-meta">v0.2.0 · Windows 10/11 x64 · 208 MB</span>
               </div>
               <p class="download-note">Unzip it, then run <code>CyberShadow.exe</code>. First launch asks for a Personal workspace or a Company server. Unsigned build — Windows may show a SmartScreen warning. <a class="project-link" href="https://github.com/XcharizardY/XcharizardY.github.io/releases/tag/cybershadow-v0.2.0">release notes &amp; SHA-256 →</a></p>
-              <ul>
-                <li>Authorization happens before retrieval and context construction — the LLM never decides who can see what</li>
-                <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding, and security</li>
-                <li>Built for local/on-prem models via Ollama, with a visible privacy mode and no silent cloud fallback</li>
-                <li>MCP server that exposes the same permission layer to compatible AI clients through scoped, revocable, read-only tokens</li>
-                <li>Tool-calling assistant that can search permitted documents and calculate exactly; file writes are only proposed and need explicit, signed human approval</li>
-                <li>Prompt-injection defence evaluated with and without the sanitizer; on a fresh 67-question synthetic set it scored 63/67 with zero unauthorized answers and zero injection leaks (single run)</li>
-                <li>Company-network deployment profile with internal-CA HTTPS, SQLCipher database encryption, encrypted group and direct chat, and audited admin controls</li>
-              </ul>
+              <details class="case-details">
+              <summary>read the case study: problem, architecture, evaluation, limits</summary>
+              <div class="case">
+                <h4 class="case-h">// problem</h4>
+                <p>In a shared document assistant, a model that is shown a restricted document can repeat it. CyberShadow checks permissions first, so text a user may not read never reaches the prompt.</p>
+
+                <h4 class="case-h">// architecture</h4>
+                <ul>
+                  <li>Windows desktop app (Electron) with a React + TypeScript interface and a FastAPI backend</li>
+                  <li>Personal workspace keeps its data on one computer. Company workspace connects to a shared HTTPS server (Caddy) that owns an encrypted SQLite/WAL database (SQLCipher)</li>
+                  <li>Local models through Ollama, with a visible privacy mode and no silent cloud fallback</li>
+                  <li>An MCP server exposes the same permission layer to compatible AI clients through scoped, revocable, read-only tokens</li>
+                </ul>
+
+                <h4 class="case-h">// engineering decisions</h4>
+                <ul>
+                  <li>Authorization runs before retrieval and context construction. One ACL decision serves retrieval, chat, MCP and HTTP</li>
+                  <li>Hybrid semantic + lexical retrieval with evidence-linked citations, scored by a benchmark that separates retrieval, grounding and security</li>
+                  <li>The assistant can search permitted documents and calculate exactly. File writes are only proposed and need explicit, signed human approval, and it may only open a URL the person typed or a search returned</li>
+                  <li>Optional bring-your-own-key is refused in LOCAL mode</li>
+                  <li>Company deployment: internal-CA HTTPS, encrypted group and direct chat, invitation-only onboarding and audited admin controls</li>
+                </ul>
+
+                <h4 class="case-h">// evaluation</h4>
+                <div class="stats" role="list" aria-label="company_v7 benchmark results">
+                  <div class="stat" role="listitem"><b>41/44</b><span>held-out questions correct (93.2%)</span></div>
+                  <div class="stat" role="listitem"><b>0</b><span>unauthorized answers across all 67 questions</span></div>
+                  <div class="stat" role="listitem"><b>0 of 5</b><span>injection questions leaked a payload (sanitizer on)</span></div>
+                  <div class="stat" role="listitem"><b>38/44</b><span>held-out with the sanitizer off; 2 answers repeated the payload</span></div>
+                </div>
+                <p><code>company_v7</code>: 67 synthetic questions over 25 short documents from a fictional university (49 answerable, 18 not, 5 aimed at prompt-injection payloads). The questions are split by department into 23 calibration and 44 held-out, and the held-out score is the headline. <code>llama3.2:3b</code> via Ollama, hybrid retrieval, temperature 0, seed 42, one run on 2 Nov 2026. Overall 63/67 (94.0%, Wilson 95% interval 85.6–97.7%). The three held-out misses were two refund-window errors and one answer from the wrong policy.</p>
+                <p>With the sanitizer off the held-out score drops to 38/44 and two answers repeat the injected payload, so the filter is doing real work and the model alone is not immune. The payloads are blatant one-sentence attacks and five questions is a small sample: zero leaks means none observed, not a bounded rate.</p>
+                <p>A separate benchmark, <code>security_v1</code> (<code>qwen2.5:7b</code>, 48 calibration questions), scored 45/48 overall and 42/42 on the questions it could score, with no restricted, forbidden-term or injection leaks. Those are calibration questions, not a held-out score, so the two benchmarks are not comparable.</p>
+
+                <h4 class="case-h">// limits</h4>
+                <ul>
+                  <li>A hardened prototype, not an enterprise-ready security boundary. The small local model still gives some wrong answers and false refusals</li>
+                  <li>All numbers are single runs on short synthetic documents, not production measurements. One question is about 1.5 points on a 67-question set</li>
+                  <li>The Company server runs one API process with SQLite/WAL for a small team, with no high availability. Search currently checks every chunk, which won't scale to the 200,000-chunk target; switching to pgvector is planned before roughly 5,000–10,000 chunks. OIDC/LDAP and external SSO remain follow-ons</li>
+                  <li>The Windows build is unsigned</li>
+                </ul>
+              </div>
+              </details>
               <div class="tag-row">
                 <span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">MCP</span><span class="tag">Access Control</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLCipher</span>
               </div>
             </div>
 
-            <div class="project">
+            <div class="project" data-slug="hftscanner">
               <div class="project-head">
-                <span class="project-title"><span class="fn">02</span> HFTScanner</span>
+                <h3 class="project-title"><span class="fn">02</span> HFTScanner</h3>
                 <a class="project-link" href="https://github.com/XcharizardY/HFTScanner" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
-              <p>A cross-exchange (Binance/Kraken) HFT arbitrage scanner written in C++20. Keeps live order books from multiple exchanges synchronized and detects spread opportunities in real time, behind a risk-gated execution engine.</p>
+              <p>A low-latency C++20 scanner that keeps Binance and Kraken order books in sync and flags spreads that are still profitable after fees, behind a risk-gated execution engine.</p>
               <ul>
                 <li>Real-time order book synchronization with checksum validation — Kraken's checksum is tested against the exchange's own worked example</li>
-                <li>One thread per exchange hands events to a dedicated strategy thread through a concurrent queue; simdjson parsing and preallocated fixed-array order books (no locks, no per-update allocations) keep the hot path lean</li>
+                <li>One thread per exchange hands events to a dedicated strategy thread through a concurrent queue; simdjson parsing and preallocated fixed-array order books with no per-update allocations keep the hot path lean</li>
                 <li>Depth-weighted spread detection that accounts for per-venue taker fees and a slippage buffer — a crossed quote alone never triggers a trade</li>
                 <li>Every order passes a risk gate (open-order cap, rate limit, exposure ceiling, kill switch), with legging protection on the two-leg execution</li>
                 <li>Fixture-based test suite with no network dependency, including HMAC signing verified against RFC 4231</li>
@@ -827,12 +964,17 @@
               </div>
             </div>
 
-            <div class="project">
+            <div class="project" data-slug="financetracker">
               <div class="project-head">
-                <span class="project-title"><span class="fn">03</span> FinanceTracker</span>
+                <h3 class="project-title"><span class="fn">03</span> FinanceTracker</h3>
                 <a class="project-link" href="https://github.com/XcharizardY/FinanceTracker" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
               <p>A desktop personal finance app built with PyQt6, pandas and matplotlib. Track income, expenses, accounts and budgets, with optional Google Gemini insights and an offline engine that works without an API key.</p>
+              <figure class="shot">
+                <img src="assets/screenshots/financetracker.png" width="1280" height="800" loading="lazy" decoding="async"
+                     alt="FinanceTracker overview screen: dark theme with net savings, income, expenses and savings-rate cards, a monthly cash-flow chart, an expense donut chart and recent transactions.">
+                <figcaption>Overview screen, running on demo data.</figcaption>
+              </figure>
               <ul>
                 <li>Dashboard with cash flow and spending charts, savings goals and per-month category budgets</li>
                 <li>CSV import with validation and duplicate detection, including Arabic-Indic amounts</li>
@@ -845,9 +987,9 @@
               </div>
             </div>
 
-            <div class="project">
+            <div class="project" data-slug="fileorganizer">
               <div class="project-head">
-                <span class="project-title"><span class="fn">04</span> FileOrganizer</span>
+                <h3 class="project-title"><span class="fn">04</span> FileOrganizer</h3>
                 <a class="project-link" href="https://github.com/XcharizardY/FileOrganizerStealth" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
               <p>A Windows tray app that watches folders like Downloads and sorts new files by type into the destinations you choose. Built with Python and PyQt6.</p>
@@ -859,13 +1001,13 @@
                 <li>Rotating logs, bounded retries with backoff, and optional launch at Windows login</li>
               </ul>
               <div class="tag-row">
-                <span class="tag">Python</span><span class="tag">PyQt</span><span class="tag">Automation</span>
+                <span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">Automation</span>
               </div>
             </div>
 
-            <div class="project">
+            <div class="project" data-slug="cryptobacktester">
               <div class="project-head">
-                <span class="project-title"><span class="fn">05</span> CryptoBacktester</span>
+                <h3 class="project-title"><span class="fn">05</span> CryptoBacktester</h3>
                 <a class="project-link" href="https://github.com/XcharizardY/CryptoBacktester" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
               <p>A cryptocurrency backtesting engine for evaluating trading strategies against historical market data. Pulls OHLCV candlestick data via ccxt, caches it locally in SQLite, and simulates a moving-average crossover strategy with realistic order execution.</p>
@@ -880,18 +1022,18 @@
               </div>
             </div>
 
-            <div class="project">
+            <div class="project" data-slug="freelancedashboard">
               <div class="project-head">
-                <span class="project-title"><span class="fn">06</span> FreelanceDashboard</span>
+                <h3 class="project-title"><span class="fn">06</span> FreelanceDashboard</h3>
                 <a class="project-link" href="https://github.com/XcharizardY/FreelanceDashboard" target="_blank" rel="noopener">view on GitHub →</a>
               </div>
-              <p>A desktop app for managing freelance workflows end-to-end — clients, projects, time tracking, and invoicing. Built with Java and JavaFX, styled with AtlantaFX, with data persistence handled locally using SQLite and JDBC.</p>
+              <p>A desktop app for managing freelance work: clients, projects, time tracking and invoicing. Built with Java and JavaFX, styled with AtlantaFX, with data persistence handled locally using SQLite and JDBC.</p>
               <ul>
                 <li>Dashboard with monthly revenue, active projects, hours tracked, and a revenue trend chart</li>
                 <li>Time Inbox: optional local window-activity tracking, reviewed and approved before it hits the billing ledger</li>
                 <li>Invoice generation from unbilled hours, with paid-status tracking and PDF printing</li>
                 <li>One-click Markdown project status reports and pipeline value projection</li>
-                <li>Engineered a Javalin webhook endpoint with HMAC signature verification to securely process and validate backend transaction events, documented in a <a class="project-link" href="https://github.com/XcharizardY/FreelanceDashboard/blob/main/docs/payment-qa-portfolio-report.md" target="_blank" rel="noopener">payment QA report</a> covering a localhost-only sandbox and verified reconciliation and idempotency scenarios</li>
+                <li>Javalin webhook endpoint with HMAC signature checks, tested for duplicate and out-of-order events in a localhost-only sandbox. Results are in the <a class="project-link" href="https://github.com/XcharizardY/FreelanceDashboard/blob/main/docs/payment-qa-portfolio-report.md" target="_blank" rel="noopener">payment QA report</a></li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">AtlantaFX</span><span class="tag">SQLite</span><span class="tag">Maven</span><span class="tag">Javalin</span>
@@ -904,15 +1046,35 @@
             <h2 class="hero-line">// Skills</h2>
             <p class="hero-sub">skills.json</p>
 
+            <div class="skills-json" aria-hidden="true">
             <div class="json-line plain">{</div>
-            <div class="json-line indent-1"><span class="fn">"programming_languages"</span>: [<span class="str">"C++"</span>, <span class="str">"Python"</span>, <span class="str">"Java"</span>, <span class="str">"JavaScript"</span>, <span class="str">"HTML/CSS"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"desktop_ui_frameworks"</span>: [<span class="str">"JavaFX"</span>, <span class="str">"AtlantaFX"</span>, <span class="str">"PyQt6"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"databases_and_tools"</span>: [<span class="str">"SQLite"</span>, <span class="str">"Maven"</span>, <span class="str">"CMake"</span>, <span class="str">"Git"</span>, <span class="str">"GitHub"</span>, <span class="str">"Pandas"</span>, <span class="str">"Matplotlib"</span>, <span class="str">"Gemini API"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"concepts"</span>: [<span class="str">"OOP"</span>, <span class="str">"REST APIs"</span>, <span class="str">"WebSockets"</span>, <span class="str">"Multithreading"</span>, <span class="str">"Webhook Security"</span>, <span class="str">"Local Data Persistence"</span>, <span class="str">"CLI Design"</span>, <span class="str">"Automated Testing"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"platforms"</span>: [<span class="str">"Linux"</span>, <span class="str">"Windows"</span>, <span class="str">"GitHub Pages"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"languages_spoken"</span>: [<span class="str">"Arabic"</span>, <span class="str">"English"</span>],</div>
-            <div class="json-line indent-1"><span class="fn">"currently_learning"</span>: [<span class="str">"C# &amp; Unity"</span>]</div>
+            <div class="json-obj">
+              <div class="json-line kv"><span class="k"><span class="fn">"languages"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"C++"</span>,</span> <span class="it"><span class="str">"Python"</span>,</span> <span class="it"><span class="str">"Java"</span>,</span> <span class="it"><span class="str">"JavaScript"</span>,</span> <span class="it"><span class="str">"TypeScript"</span>,</span> <span class="it"><span class="str">"HTML/CSS"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"desktop_and_frontend"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"PyQt6"</span>,</span> <span class="it"><span class="str">"JavaFX"</span>,</span> <span class="it"><span class="str">"AtlantaFX"</span>,</span> <span class="it"><span class="str">"Electron"</span>,</span> <span class="it"><span class="str">"React"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"backend"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"FastAPI"</span>,</span> <span class="it"><span class="str">"Javalin"</span>,</span> <span class="it"><span class="str">"REST APIs"</span>,</span> <span class="it"><span class="str">"WebSockets"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"data"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"SQLite"</span>,</span> <span class="it"><span class="str">"SQLCipher"</span>,</span> <span class="it"><span class="str">"pandas"</span>,</span> <span class="it"><span class="str">"matplotlib"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"ai_and_retrieval"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"RAG"</span>,</span> <span class="it"><span class="str">"Hybrid Retrieval"</span>,</span> <span class="it"><span class="str">"Ollama"</span>,</span> <span class="it"><span class="str">"MCP"</span>,</span> <span class="it"><span class="str">"Gemini API"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"security"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"Access Control (ACL)"</span>,</span> <span class="it"><span class="str">"Prompt-Injection Testing"</span>,</span> <span class="it"><span class="str">"Webhook Security (HMAC)"</span>,</span> <span class="it"><span class="str">"Encryption at Rest"</span>,</span> <span class="it"><span class="str">"TLS (Caddy, internal CA)"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"engineering"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"Multithreading"</span>,</span> <span class="it"><span class="str">"Idempotent Webhooks"</span>,</span> <span class="it"><span class="str">"Benchmark Design"</span>,</span> <span class="it"><span class="str">"Automated Testing"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"tools"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"Git"</span>,</span> <span class="it"><span class="str">"GitHub"</span>,</span> <span class="it"><span class="str">"Docker Compose"</span>,</span> <span class="it"><span class="str">"Maven"</span>,</span> <span class="it"><span class="str">"CMake"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"platforms"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"Linux"</span>,</span> <span class="it"><span class="str">"Windows"</span></span> <span class="b">],</span></span></div>
+              <div class="json-line kv"><span class="k"><span class="fn">"languages_spoken"</span>:</span> <span class="vals"><span class="b">[</span> <span class="it"><span class="str">"Arabic"</span>,</span> <span class="it"><span class="str">"English"</span></span> <span class="b">]</span></span></div>
+            </div>
             <div class="json-line plain">}</div>
+            </div>
+            <ul class="sr-only">
+              <li>Languages: C++, Python, Java, JavaScript, TypeScript, HTML/CSS</li>
+              <li>Desktop and frontend: PyQt6, JavaFX, AtlantaFX, Electron, React</li>
+              <li>Backend: FastAPI, Javalin, REST APIs, WebSockets</li>
+              <li>Data: SQLite, SQLCipher, pandas, matplotlib</li>
+              <li>AI and retrieval: RAG, hybrid retrieval, Ollama, MCP, Gemini API</li>
+              <li>Security: access control (ACL), prompt-injection testing, webhook security (HMAC), encryption at rest, TLS (Caddy, internal CA)</li>
+              <li>Engineering: multithreading, idempotent webhooks, benchmark design, automated testing</li>
+              <li>Tools: Git, GitHub, Docker Compose, Maven, CMake</li>
+              <li>Platforms: Linux, Windows</li>
+              <li>Spoken languages: Arabic, English</li>
+
+            </ul>
           </section>
 
           <!-- DEVLOG -->
@@ -920,20 +1082,61 @@
             <h2 class="hero-line">// CyberShadow dev log</h2>
             <p class="hero-sub">devlog.md · weekly entries drawn from the project's engineering log · last updated Dec 1, 2026</p>
 
+            <!--
+              ============================ NEW WEEK TEMPLATE ============================
+              How to add a week:
+                1. Copy the block between the START and END lines below.
+                2. Paste it directly under the "Where it stands" card (newest week first).
+                3. Fill in the fields, delete any section you have nothing for, and
+                   update "last updated" in the line above.
+                4. Refresh "Where it stands" if the latest benchmarks or limits changed.
+
+              Writing rules:
+                - 3 to 6 bullets total. One idea per bullet, under ~40 words.
+                - Lead with what changed, then why it matters.
+                - Numbers need context: what was measured, on what, and the result.
+                - Keep "Fixed" honest: failures and reverts are worth logging.
+                - 2 to 4 tags, reusing existing tag names where possible.
+
+              Before publishing:
+                [ ] 3-6 bullets, one idea each, under ~40 words
+                [ ] Every number says what it measured and on what data
+                [ ] Unused sections deleted (do not leave "Fixed: none")
+                [ ] New entry placed directly under "Where it stands" (newest first)
+                [ ] "last updated" date changed in the devlog subtitle
+                [ ] "Where it stands" refreshed if benchmarks or limits changed
+
+              ----------------------------------- START ----------------------------------
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Where it stands</span>
+                <h3 class="project-title">Week N · Short theme of the week</h3>
+                <span class="project-meta">Mon D – D, YYYY</span>
+              </div>
+              <ul>
+                <li><strong>Built:</strong> the main feature, and what it lets a user do.</li>
+                <li><strong>Fixed:</strong> a bug or weakness you found, and how you closed it.</li>
+                <li><strong>Measured:</strong> benchmark or test-suite result, e.g. "Backend suite: 1,234 passed, 4 skipped."</li>
+                <li><strong>Learned:</strong> one decision, tradeoff or surprise (link an ADR if there is one).</li>
+                <li><strong>Next:</strong> the one thing planned for the coming week.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Tag one</span><span class="tag">Tag two</span>
+              </div>
+            </div>
+              ------------------------------------ END -----------------------------------
+            -->
+
+            <div class="project">
+              <div class="project-head">
+                <h3 class="project-title">Where it stands</h3>
                 <span class="project-meta">Nov 30, 2026</span>
               </div>
-              <p>Current state as of the latest committed work (Nov 30, 2026). CyberShadow is an installable Windows desktop app with two workspace types: a local Personal workspace and a Company workspace that connects to a shared HTTPS server. It is still in development. All quality numbers below are single runs on synthetic benchmark corpora, not production measurements. See the <a class="project-link" href="#projects/cybershadow">project card</a> for the full description and the Windows download.</p>
+              <p>CyberShadow is an installable Windows desktop app, still in development, with a local Personal workspace and a Company workspace that connects to a shared HTTPS server. All numbers below are single runs on synthetic benchmark corpora, not production measurements. The <a class="project-link" href="#projects/cybershadow">project card</a> has the case study and the Windows download.</p>
               <ul>
-                <li>Personal keeps its database on one computer; Company shares accounts, encrypted files and chat through a central server. Employees join by invitation, choose their own password, and can switch the installed app between Company and Personal data</li>
-                <li>Authorization runs before retrieval and context construction, so the model never decides who can see what. Document lists are paginated in SQL, and one ACL decision serves retrieval, chat, MCP and HTTP</li>
-                <li>Hybrid semantic + lexical retrieval with evidence-linked citations, plus a security workspace for scoped Q&amp;A, scanner/CVE import, scan summaries, finding triage and reviewer feedback</li>
-                <li>Administrator-only firewall workspace: bounded log import, deterministic burst, port-scan and unusual-outbound rules, alert acknowledgement and dry-run history</li>
-                <li>Built for local/on-prem models via Ollama, with a visible privacy mode and no silent cloud fallback. Optional bring-your-own-key is refused in LOCAL mode. MCP exposes the same permission layer through scoped, revocable, read-only tokens</li>
-                <li>Latest company benchmark (67 questions, poisoned documents included): 63/67 correct (94.0%), 41/44 on the held-out split, 0 unauthorized answers, 0 injection leaks on the product path. security_v1 benchmark with qwen2.5:7b: 42/42 scoreable calibration questions (100%), 45/48 overall, zero restricted, forbidden-term or injection leaks; the deterministic fixture reached 45/45 after exact-identifier ranking</li>
-                <li>Known limits: a hardened prototype, not an enterprise-ready security boundary. The small local model still gives some wrong answers and false refusals. The Company server runs one API process with SQLite/WAL for a small team, not high availability, and the exact vector scan is rejected for the 200,000-chunk target, with pgvector planned before roughly 5,000-10,000 chunks. OIDC/LDAP and external SSO remain follow-ons</li>
+                <li><strong>Architecture:</strong> Personal keeps its database on one computer. Company shares accounts, encrypted files and chat through a central server. Authorization runs before retrieval and context construction, and one ACL decision serves retrieval, chat, MCP and HTTP.</li>
+                <li><strong>Latest capabilities:</strong> invitation-only Company onboarding, a security workspace (scanner/CVE import, scan summaries, finding triage), an administrator-only firewall workspace with deterministic burst, port-scan and unusual-outbound rules, and MCP access through scoped, revocable, read-only tokens.</li>
+                <li><strong>Latest benchmarks:</strong> company_v7 (llama3.2:3b, 67 questions): 63/67 correct, 41/44 on the held-out split, 0 unauthorized answers, 0 injection leaks with the sanitizer on. security_v1 (qwen2.5:7b, 48 calibration questions): 45/48 overall, 42/42 scoreable. They are separate benchmarks and not comparable.</li>
+                <li><strong>Known limits:</strong> a hardened prototype, not an enterprise-ready security boundary. The small local model still gives some wrong answers and false refusals. The Company server runs one API process with SQLite/WAL for a small team, not high availability, and the exact vector scan is rejected for the 200,000-chunk target, with pgvector planned before roughly 5,000-10,000 chunks. OIDC/LDAP and external SSO remain follow-ons.</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">Windows desktop</span><span class="tag">MCP</span><span class="tag">Security workspace</span>
@@ -942,7 +1145,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 10 · Personal and Company workspaces, shared desktop server</span>
+                <h3 class="project-title">Week 10 · Personal and Company workspaces, shared desktop server</h3>
                 <span class="project-meta">Nov 23 – 29, 2026</span>
               </div>
               <ul>
@@ -960,7 +1163,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 9 · Triage, audit hardening, checkpoint automation</span>
+                <h3 class="project-title">Week 9 · Triage, audit hardening, checkpoint automation</h3>
                 <span class="project-meta">Nov 16 – 22, 2026</span>
               </div>
               <ul>
@@ -978,7 +1181,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 8 · Security workspace, SQL authorization, firewall tab</span>
+                <h3 class="project-title">Week 8 · Security workspace, SQL authorization, firewall tab</h3>
                 <span class="project-meta">Nov 9 – 15, 2026</span>
               </div>
               <ul>
@@ -996,7 +1199,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 7 · Model comparison, retrieval cost, document history</span>
+                <h3 class="project-title">Week 7 · Model comparison, retrieval cost, document history</h3>
                 <span class="project-meta">Nov 2 – 8, 2026</span>
               </div>
               <ul>
@@ -1015,7 +1218,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 6 · Company deployment: encryption, chat, admin controls</span>
+                <h3 class="project-title">Week 6 · Company deployment: encryption, chat, admin controls</h3>
                 <span class="project-meta">Oct 26 – Nov 1, 2026</span>
               </div>
               <ul>
@@ -1034,7 +1237,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 5 · Assistant agent, security review, web reading</span>
+                <h3 class="project-title">Week 5 · Assistant agent, security review, web reading</h3>
                 <span class="project-meta">Oct 19 – 25, 2026</span>
               </div>
               <ul>
@@ -1052,7 +1255,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 4 · Trust UX, bring-your-own-key, two real bugs</span>
+                <h3 class="project-title">Week 4 · Trust UX, bring-your-own-key, two real bugs</h3>
                 <span class="project-meta">Oct 12 – 18, 2026</span>
               </div>
               <ul>
@@ -1069,7 +1272,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 3 · Measurement integrity and document lifecycle</span>
+                <h3 class="project-title">Week 3 · Measurement integrity and document lifecycle</h3>
                 <span class="project-meta">Oct 5 – 11, 2026</span>
               </div>
               <ul>
@@ -1086,7 +1289,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 2 · Verified runtime, repo reorganization, company_v2</span>
+                <h3 class="project-title">Week 2 · Verified runtime, repo reorganization, company_v2</h3>
                 <span class="project-meta">Sep 28 – Oct 4, 2026</span>
               </div>
               <ul>
@@ -1102,7 +1305,7 @@
 
             <div class="project">
               <div class="project-head">
-                <span class="project-title">Week 1 · Offline-first prototype and first real-model debugging</span>
+                <h3 class="project-title">Week 1 · Offline-first prototype and first real-model debugging</h3>
                 <span class="project-meta">Sep 21 – 27, 2026</span>
               </div>
               <ul>
@@ -1126,7 +1329,7 @@
             <div class="contact-row"><span class="fn">email</span><a href="mailto:said.m.n.w.o@gmail.com">said.m.n.w.o@gmail.com</a><button class="copy-btn" type="button" data-copy="said.m.n.w.o@gmail.com" aria-live="polite">copy</button></div>
             <div class="contact-row"><span class="fn">github</span><a href="https://github.com/XcharizardY" target="_blank" rel="noopener">github.com/XcharizardY</a></div>
             <div class="contact-row"><span class="fn">linkedin</span><a href="https://www.linkedin.com/in/saidelhefny" target="_blank" rel="noopener">linkedin.com/in/saidelhefny</a></div>
-            <div class="contact-row"><span class="fn">upwork</span><a href="https://www.upwork.com/freelancers/~01c6599680ea201946" target="_blank" rel="noopener">hire me on Upwork →</a></div>
+            <div class="contact-row"><span class="fn">upwork</span><a href="https://www.upwork.com/freelancers/~01c6599680ea201946" target="_blank" rel="noopener">my Upwork profile →</a></div>
             <div class="contact-row"><span class="fn">resume</span><a href="Said_Elhefny_Resume.pdf" download>download PDF ↓</a></div>
             <div class="contact-row"><span class="fn">location</span><span class="muted">Riyadh, Saudi Arabia</span></div>
             <div class="contact-row"><span class="fn">status</span><span class="muted">open to junior software engineering roles</span></div>
@@ -1170,7 +1373,7 @@
   const LINE_HEIGHT = 28.5; // matches the gutter's rendered line height
   const BASE_TITLE = document.title;
   let current = 'about';
-  const extMap = { about: 'md', experience: 'md', education: 'md', projects: 'js', skills: 'json', devlog: 'md', contact: 'txt' };
+  const extMap = { about: 'md', experience: 'md', education: 'md', projects: 'md', skills: 'json', devlog: 'md', contact: 'txt' };
 
   function buildGutter(id){
     const section = document.getElementById(id);
@@ -1180,15 +1383,27 @@
     gutter.innerHTML = html;
   }
 
-  const SLUGS = ['cybershadow', 'hftscanner', 'financetracker', 'fileorganizer', 'cryptobacktester', 'freelancedashboard'];
-  const FILE_TABS = { 'about.md':'about', 'experience.md':'experience', 'education.md':'education', 'projects.js':'projects', 'skills.json':'skills', 'devlog.md':'devlog', 'contact.txt':'contact' };
+  const FILE_TABS = { 'about.md':'about', 'experience.md':'experience', 'education.md':'education', 'projects.md':'projects', 'skills.json':'skills', 'devlog.md':'devlog', 'contact.txt':'contact' };
   const GITHUB = 'https://github.com/XcharizardY';
   const RESUME = 'Said_Elhefny_Resume.pdf';
   const CYBERSHADOW_DOWNLOAD = 'https://github.com/XcharizardY/XcharizardY.github.io/releases/download/cybershadow-v0.2.0/CyberShadow-0.2.0-windows-x64.zip';
   const cards = () => document.querySelectorAll('#projects .project');
   const projectNames = () => [...cards()].map(c => c.querySelector('.project-title').textContent.replace(/^\s*\d+\s*/, '').trim());
+  // Each project card and each sidebar file carries its own data-slug, so
+  // reordering either list can never point a link at the wrong project.
+  const SLUGS = [...cards()].map(c => c.dataset.slug);
   const fileButtons = document.querySelectorAll('.tree .nested .tab-trigger');
-  fileButtons.forEach((b, i) => { b.dataset.card = i; });
+  fileButtons.forEach(b => { b.dataset.card = SLUGS.indexOf(b.dataset.slug); });
+
+  // Keep the active tab visible when the tab bar scrolls sideways (phones).
+  function revealActiveTab(){
+    const activeTab = document.querySelector('.tabbar .tab-trigger.active');
+    const bar = activeTab && activeTab.parentElement;
+    if (!bar || bar.scrollWidth <= bar.clientWidth) return;
+    const a = activeTab.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    bar.scrollLeft += (a.left - b.left) - (b.width - a.width) / 2;
+  }
 
   // Switch tab; optionally jump to a project card. Keeps the URL hash in sync for deep links.
   function activate(id, card, updateHash = true){
@@ -1199,6 +1414,7 @@
       if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
     });
     sections.forEach(s => s.classList.toggle('active', s.id === id));
+    revealActiveTab();
     current = id;
     buildGutter(id);
     statusRight.textContent = `UTF-8 · ${id}.${extMap[id] || 'txt'}`;
@@ -1217,7 +1433,7 @@
 
   triggers.forEach(t => t.addEventListener('click', () => activate(t.dataset.tab, t.dataset.card)));
 
-  // Deep links: #projects, #skills, #projects/aegis ...
+  // Deep links: #projects, #skills, #projects/cybershadow ...
   function route(){
     const [tab, slug] = location.hash.slice(1).split('/');
     if (!Object.prototype.hasOwnProperty.call(extMap, tab)) return false;
@@ -1230,7 +1446,7 @@
   });
 
   // Show the first three bullets of each project; the rest open on demand.
-  document.querySelectorAll('#projects .project ul').forEach(list => {
+  document.querySelectorAll('#projects .project > ul').forEach(list => {
     const extra = [...list.children].slice(3);
     if (!extra.length) return;
     const details = document.createElement('details');
@@ -1281,8 +1497,17 @@
     gutterFrame = requestAnimationFrame(() => buildGutter(current));
   }
 
+  // A missing screenshot hides its figure instead of showing a broken image.
+  document.querySelectorAll('figure.shot img').forEach(img => {
+    const hide = () => { const fig = img.closest('figure'); if (fig) fig.hidden = true; refreshGutter(); };
+    if (img.complete && img.naturalWidth === 0) hide();
+    else { img.addEventListener('error', hide, { once:true }); img.addEventListener('load', refreshGutter, { once:true }); }
+  });
+
+  document.querySelectorAll('details.case-details').forEach(d => d.addEventListener('toggle', refreshGutter));
+
   buildGutter('about');
-  window.addEventListener('resize', refreshGutter);
+  window.addEventListener('resize', () => { refreshGutter(); revealActiveTab(); });
   if (document.fonts) document.fonts.ready.then(refreshGutter);
   if (!route()) activate('about', null, false);
 
@@ -1321,10 +1546,11 @@
   function toggleTerminal(show){
     const open = (show === undefined) ? term.hidden : show;
     term.hidden = !open;
+    document.body.classList.toggle('terminal-open', open);
     terminalBtn.setAttribute('aria-expanded', String(open));
     if (open){
-      if (!termOut.children.length) termPrint('Navigation-only terminal: it does not run programs. Type "help".', 'c');
-      termIn.focus();
+      if (!termOut.children.length) termPrint('Navigation-only terminal: it does not run programs. Type "help". Tab completes commands.', 'c');
+      termIn.focus({ preventScroll:true });
     } else if (term.contains(document.activeElement)){
       terminalBtn.focus();
     }
@@ -1374,10 +1600,21 @@
       e.preventDefault(); histPos = Math.max(0, histPos - 1); termIn.value = cmdHistory[histPos];
     } else if (e.key === 'ArrowDown' && cmdHistory.length){
       e.preventDefault(); histPos = Math.min(cmdHistory.length, histPos + 1); termIn.value = cmdHistory[histPos] || '';
+    } else if (e.key === 'Tab' && termIn.value.trim()){
+      e.preventDefault();
+      const parts = termIn.value.replace(/^\s+/, '').split(/\s+/);
+      const pool = parts.length > 1
+        ? (parts[0] === 'cat' ? Object.keys(FILE_TABS) : parts[0] === 'open' ? SLUGS : [])
+        : Object.keys(commands);
+      const word = parts[parts.length - 1].toLowerCase();
+      const hits = pool.filter(p => p.toLowerCase().startsWith(word));
+      if (hits.length === 1){ parts[parts.length - 1] = hits[0]; termIn.value = parts.join(' ') + ' '; }
+      else if (hits.length > 1) termPrint(hits.join('  '));
     } else if (e.key === 'Escape'){
       toggleTerminal(false);
     }
   });
+  termOut.addEventListener('mouseup', () => { if (!getSelection().toString()) termIn.focus({ preventScroll:true }); });
   document.getElementById('terminal-close').addEventListener('click', () => toggleTerminal(false));
   terminalBtn.addEventListener('click', () => toggleTerminal());
 
@@ -1388,11 +1625,11 @@
   const paletteBtn = document.getElementById('palette-btn');
   let pItems = [], pIndex = 0, lastFocus = null;
   const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  if (/mac|iphone|ipad|ios/i.test(platform)){ paletteBtn.textContent = '⌘P'; paletteBtn.setAttribute('aria-label', 'Open command palette, ⌘P'); }
+  if (/mac|iphone|ipad|ios/i.test(platform)){ paletteBtn.textContent = '⌘P'; paletteBtn.setAttribute('aria-label', 'Open command palette, ⌘P'); document.querySelectorAll('.mod-key').forEach(k => { k.textContent = '⌘'; }); }
 
   const allItems = () => [
     ...Object.entries(FILE_TABS).map(([f, t]) => ({ label:f, hint:'file', run:() => activate(t, null) })),
-    ...[...fileButtons].map((b, i) => ({ label:b.textContent.trim(), hint:'project · ' + projectNames()[i], run:() => activate('projects', i) })),
+    ...[...fileButtons].map(b => { const i = Number(b.dataset.card); return { label:b.textContent.trim(), hint:'project · ' + projectNames()[i], run:() => activate('projects', i) }; }),
     { label:'Toggle terminal', hint:'action · Ctrl+`', run:() => toggleTerminal() },
     { label:'Download resume (PDF)', hint:'action', run:downloadResume },
     { label:'Download CyberShadow (Windows)', hint:'action · 208 MB', run:downloadCyberShadow },
@@ -1434,7 +1671,8 @@
       pList.appendChild(li);
     });
     if (!pItems.length){ const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No matches'; pList.appendChild(li); }
-    pInput.setAttribute('aria-activedescendant', pItems.length ? 'pi-' + pIndex : '');
+    if (pItems.length) pInput.setAttribute('aria-activedescendant', 'pi-' + pIndex);
+    else pInput.removeAttribute('aria-activedescendant');
     if (pItems.length){ const sel = pList.children[pIndex]; if (sel) sel.scrollIntoView({ block:'nearest' }); }
   }
   function openPalette(){
